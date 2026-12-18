@@ -4,17 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>更多案例 · SeafarAI</title>
-  <meta name="description" content="SeafarAI 收录的全部 12 个消费电子与硬件众筹项目记录，支持按平台筛选、排序并查看原页完整截图。" />
+  <meta name="description" content="浏览 SeafarAI 收录的 Kickstarter 和 Indiegogo 消费电子与硬件众筹案例，按品类搜索，比较筹款金额与支持人数。" />
   <link rel="canonical" href="https://journey-liu.github.io/seafarai/campaigns.html" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="更多案例 · SeafarAI" />
-  <meta property="og:description" content="浏览 SeafarAI 全部 12 个消费科技众筹项目及原页完整截图。" />
+  <meta property="og:description" content="查看 Kickstarter 和 Indiegogo 消费硬件项目的筹款金额、支持人数和项目详情。" />
   <meta property="og:image" content="https://journey-liu.github.io/seafarai/share.jpg" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/gallery.css" />
+  <link rel="stylesheet" href="assets/css/gallery.css?v=20261218-cases" />
 </head>
 <body>
   <a class="sr-only" href="#main">跳到正文</a>
@@ -71,7 +71,7 @@
         <span class="sec-kicker">More Campaigns</span>
         <h1>全部众筹案例库</h1>
         <p>
-          共收录 12 个消费科技与硬件项目，点击任意项目可放大查看原页完整截图；后续新增案例可直接在此页持续扩展。
+          共收录 <span data-case-total></span> 个消费硬件项目。点击图片查看详情，点击 ↗ 访问众筹原页。
         </p>
       </div>
     </section>
@@ -80,15 +80,15 @@
       <div class="wrap">
         <div class="catalog-toolbar">
           <div class="filter-tabs" role="tablist" aria-label="按众筹平台筛选">
-            <button type="button" class="filter-tab is-active" data-catalog-filter="all">全部 (12)</button>
-            <button type="button" class="filter-tab" data-catalog-filter="Kickstarter">Kickstarter (10)</button>
-            <button type="button" class="filter-tab" data-catalog-filter="Indiegogo">Indiegogo (2)</button>
+            <button type="button" class="filter-tab is-active" data-catalog-filter="all">全部</button>
+            <button type="button" class="filter-tab" data-catalog-filter="Kickstarter">Kickstarter</button>
+            <button type="button" class="filter-tab" data-catalog-filter="Indiegogo">Indiegogo</button>
           </div>
 
           <div class="toolbar-controls">
-            <span class="tnum" style="font-size:13px;color:var(--ink-3);" data-catalog-count>当前显示 12 / 12 个项目</span>
+            <span class="tnum" style="font-size:13px;color:var(--ink-3);" data-catalog-count aria-live="polite"></span>
             <select class="select-control" data-catalog-sort aria-label="排序方式">
-              <option value="amount-desc">按筹款金额从高到低</option>
+              <option value="amount-desc">按筹款金额从高到低（折算美元）</option>
               <option value="backers-desc">按支持人数从高到低</option>
             </select>
             <input
@@ -149,7 +149,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/cases-data.js"></script>
-  <script src="assets/js/site.js"></script>
+  <script src="assets/js/cases-data.js?v=20261218-cases"></script>
+  <script src="assets/js/site.js?v=20261218-cases"></script>
 </body>
 </html>

@@ -681,6 +681,7 @@ button {
 }
 
 .case-card {
+  scroll-margin-top: 88px;
   display: flex;
   flex-direction: column;
   background: #ffffff;
@@ -757,6 +758,28 @@ button {
   color: var(--ink-3);
 }
 
+.case-plat-row span:last-child {
+  max-width: 48%;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.case-expand {
+  margin-top: 32px;
+  text-align: center;
+}
+
+.case-name a:hover,
+.case-name a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.case-name a span {
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
 .case-name {
   margin: 0;
   font-size: 15.5px;
@@ -767,6 +790,7 @@ button {
 
 .case-nums-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
@@ -1217,11 +1241,13 @@ button {
 .lightbox-dialog {
   width: min(1160px, 100%);
   max-height: 92vh;
-  display: flex;
-  flex-direction: column;
+  max-height: 92dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(170px, 1fr) auto;
   background: #ffffff;
   border-radius: var(--radius-lg);
-  overflow: hidden;
+  overflow: auto;
   box-shadow: 0 28px 90px rgba(0, 0, 0, 0.55);
 }
 
@@ -1245,15 +1271,20 @@ button {
   font-size: 15px;
   font-weight: 700;
   color: #ffffff;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
 .lightbox-meta {
-  margin: 2px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin: 4px 0 0;
   font-size: 13px;
   color: var(--yellow);
+}
+
+.lightbox-meta span {
+  max-width: 100%;
 }
 
 .lightbox-actions {
@@ -1266,20 +1297,48 @@ button {
 .lightbox-body {
   padding: clamp(14px, 2.5vw, 28px);
   background: var(--surface);
-  overflow: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
 }
 
 .lightbox-body img {
   max-width: 100%;
-  max-height: calc(92vh - 120px);
+  max-height: 100%;
+  object-fit: contain;
   width: auto;
   height: auto;
   border-radius: 4px;
   border: 1px solid #e0e0e0;
   background: #ffffff;
+}
+
+.lightbox-details:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+}
+
+.lightbox-details p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.lightbox-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lightbox-links a:first-child:hover {
+  text-decoration: underline;
 }
 
 /* ==========================================================================
@@ -1329,5 +1388,45 @@ button {
 
   .input-control {
     width: 100%;
+  }
+
+  .filter-tabs {
+    gap: 6px;
+  }
+
+  .filter-tab {
+    padding: 0 9px;
+    font-size: 12px;
+  }
+
+  .toolbar-controls,
+  .toolbar-controls .select-control {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .lightbox-bar {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .lightbox-actions {
+    justify-content: flex-end;
+  }
+
+  .lightbox-actions button:last-child {
+    margin-left: auto;
+  }
+
+  .lightbox-details:not([hidden]) {
+    padding: 14px;
+  }
+
+  .lightbox-links {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
   }
 }

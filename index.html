@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/gallery.css" />
+  <link rel="stylesheet" href="assets/css/gallery.css?v=20261218-cases" />
 </head>
 <body id="top">
   <a class="sr-only" href="#main">跳到正文</a>
@@ -195,14 +195,17 @@
 
         <div class="filter-bar">
           <div class="filter-tabs" role="tablist" aria-label="按平台筛选案例">
-            <button type="button" class="filter-tab is-active" data-home-filter="all">全部项目 (12)</button>
-            <button type="button" class="filter-tab" data-home-filter="Kickstarter">Kickstarter (10)</button>
-            <button type="button" class="filter-tab" data-home-filter="Indiegogo">Indiegogo (2)</button>
+            <button type="button" class="filter-tab is-active" data-home-filter="all">全部项目</button>
+            <button type="button" class="filter-tab" data-home-filter="Kickstarter">Kickstarter</button>
+            <button type="button" class="filter-tab" data-home-filter="Indiegogo">Indiegogo</button>
           </div>
-          <span class="sec-desc" style="font-size:13.5px;color:var(--ink-3);">点击任意项目卡片可放大查看完整众筹原页截图</span>
+          <span class="sec-desc" style="font-size:13.5px;color:var(--ink-3);">点击图片查看项目详情</span>
         </div>
 
-        <div class="case-grid" data-home-cases></div>
+        <div class="case-grid" id="home-cases" data-home-cases></div>
+        <div class="case-expand" data-home-expand hidden>
+          <button type="button" class="btn btn-outline" aria-controls="home-cases" aria-expanded="false">展开全部项目</button>
+        </div>
       </div>
     </section>
 
@@ -230,7 +233,7 @@
         </div>
         <div class="closing-actions">
           <a class="btn btn-yellow" href="inquiry.html">立即提交项目 →</a>
-          <a class="btn btn-outline-light" href="campaigns.html">浏览全部 12 个案例</a>
+          <a class="btn btn-outline-light" href="campaigns.html">浏览全部 <span data-case-total></span> 个案例</a>
         </div>
       </div>
     </section>
@@ -269,7 +272,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/cases-data.js"></script>
-  <script src="assets/js/site.js"></script>
+  <script src="assets/js/cases-data.js?v=20261218-cases"></script>
+  <script src="assets/js/site.js?v=20261218-cases"></script>
 </body>
 </html>

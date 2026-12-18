@@ -5,7 +5,7 @@
   "use strict";
 
   const data = window.SEAFAR_DATA || { cases: [], backerSources: [], config: {} };
-  const cases = data.cases || [];
+  const cases = (data.cases || []).slice().sort((a, b) => b.amountUsdApprox - a.amountUsdApprox);
   const backerSources = data.backerSources || [];
 
   function formatBackers(n) {
@@ -43,6 +43,7 @@
      ======================================================================== */
   let lbItems = [];
   let lbIndex = 0;
+  let lbTrigger;
 
   function ensureLightbox() {
     let el = document.getElementById("gallery-lightbox");
@@ -52,12 +53,12 @@
     el.className = "lightbox";
     el.setAttribute("role", "dialog");
     el.setAttribute("aria-modal", "true");
-    el.setAttribute("aria-label", "原图预览");
+    el.setAttribute("aria-labelledby", "preview-title");
     el.innerHTML = [
       '<div class="lightbox-dialog">',
       '  <div class="lightbox-bar">',
       '    <div class="lightbox-title-wrap">',
-      '      <p class="lightbox-title" data-lb-title></p>',
+      '      <p id="preview-title" class="lightbox-title" data-lb-title></p>',
       '      <p class="lightbox-meta tnum" data-lb-meta></p>',
       "    </div>",
       '    <div class="lightbox-actions">',
@@ -67,7 +68,14 @@
       "    </div>",
       "  </div>",
       '  <div class="lightbox-body">',
-      '    <img data-lb-img src="" alt="" />',
+      '    <img data-lb-img alt="" />',
+      "  </div>",
+      '  <div class="lightbox-details" data-lb-details hidden>',
+      '    <p data-lb-description></p>',
+      '    <div class="lightbox-links">',
+      '      <a data-lb-creator target="_blank" rel="noopener noreferrer">发起人主页 ↗</a>',
+      '      <a data-lb-project class="btn btn-sm btn-yellow" target="_blank" rel="noopener noreferrer">查看众筹原页 ↗</a>',
+      "    </div>",
       "  </div>",
       "</div>"
     ].join("");
@@ -85,6 +93,17 @@
       if (e.key === "Escape") closeLightbox();
       if (e.key === "ArrowLeft") stepLightbox(-1);
       if (e.key === "ArrowRight") stepLightbox(1);
+      if (e.key === "Tab") {
+        const controls = Array.from(el.querySelectorAll("button, a")).filter((node) => node.offsetWidth);
+        const first = controls[0], last = controls[controls.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     });
 
     return el;
@@ -95,7 +114,23 @@
     const item = lbItems[lbIndex];
     if (!item) return;
     el.querySelector("[data-lb-title]").textContent = item.title;
-    el.querySelector("[data-lb-meta]").textContent = item.meta;
+    const meta = el.querySelector("[data-lb-meta]");
+    const parts = Array.isArray(item.meta) ? item.meta : [item.meta];
+    meta.replaceChildren(...parts.map((text) => {
+      const part = document.createElement("span");
+      part.textContent = text;
+      return part;
+    }));
+    const details = el.querySelector("[data-lb-details]");
+    if (!item.url && details.contains(document.activeElement)) el.querySelector("[data-lb-close]").focus();
+    details.hidden = !item.url;
+    if (item.url) {
+      details.querySelector("[data-lb-description]").textContent = item.description;
+      details.querySelector("[data-lb-project]").href = item.url;
+      details.querySelector("[data-lb-creator]").href = item.creatorUrl;
+    } else {
+      details.querySelectorAll("a").forEach((link) => link.removeAttribute("href"));
+    }
     const img = el.querySelector("[data-lb-img]");
     img.src = item.src;
     img.alt = item.title;
@@ -108,9 +143,11 @@
     lbItems = items;
     lbIndex = Math.max(0, Math.min(index, items.length - 1));
     const el = ensureLightbox();
+    lbTrigger = document.activeElement;
     renderLightbox();
     el.classList.add("is-open");
     document.body.style.overflow = "hidden";
+    el.querySelector("[data-lb-close]").focus({ preventScroll: true });
   }
 
   function stepLightbox(delta) {
@@ -124,12 +161,20 @@
     if (!el) return;
     el.classList.remove("is-open");
     document.body.style.overflow = "";
+    if (lbTrigger) lbTrigger.focus({ preventScroll: true });
   }
 
   function caseToLightboxItem(c) {
+    const converted = c.currency && c.currency !== "USD"
+      ? "约 US$" + c.amountUsdApprox.toLocaleString("en-US", { minimumFractionDigits: 2 })
+      : "";
     return {
       title: c.title,
-      meta: c.platform + " · " + c.amountDisplay + " · " + formatBackers(c.backers) + " · 发起方 " + c.creator,
+      meta: [c.platform, c.amountDisplay, converted, formatBackers(c.backers), "发起方 " + c.creator,
+        c.endDate && c.endDate + " 结束"].filter(Boolean),
+      description: c.description,
+      url: c.url,
+      creatorUrl: c.creatorUrl,
       src: c.fullImage
     };
   }
@@ -137,6 +182,19 @@
   /* ========================================================================
      3. Case Cards Renderer (Home & Campaigns Page)
      ======================================================================== */
+  document.querySelectorAll("[data-case-total]").forEach((el) => {
+    el.textContent = cases.length;
+  });
+
+  function byPlatform(platform) {
+    return platform === "all" ? cases : cases.filter((c) => c.platform === platform);
+  }
+
+  document.querySelectorAll("[data-home-filter], [data-catalog-filter]").forEach((btn) => {
+    const platform = btn.dataset.homeFilter || btn.dataset.catalogFilter;
+    btn.textContent += " (" + byPlatform(platform).length + ")";
+  });
+
   function renderCaseCards(container, list) {
     if (!list.length) {
       container.innerHTML =
@@ -148,18 +206,21 @@
       .map((c, idx) => {
         const small = c.thumbSmall || c.thumb;
         const srcset = small !== c.thumb ? small + " 400w, " + c.thumb + " 800w" : c.thumb + " 800w";
+        const title = c.url
+          ? '<a href="' + escapeHtml(c.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(c.shortTitle) + ' <span aria-hidden="true">↗</span></a>'
+          : escapeHtml(c.shortTitle);
         return [
           '<article class="case-card">',
-          '  <button type="button" class="case-media" data-case-open="' + idx + '" aria-label="查看 ' + escapeHtml(c.shortTitle) + ' 完整众筹页截图">',
-          '    <img src="' + escapeHtml(c.thumb) + '" srcset="' + escapeHtml(srcset) + '" sizes="(max-width: 640px) 92vw, (max-width: 1120px) 46vw, 440px" alt="' + escapeHtml(c.title) + '" width="800" height="450" decoding="async" />',
-          '    <span class="case-media-badge">查看原图 ↗</span>',
+          '  <button type="button" class="case-media" data-case-open="' + idx + '" aria-label="查看 ' + escapeHtml(c.shortTitle) + ' 详情">',
+          '    <img src="' + escapeHtml(c.thumb) + '" srcset="' + escapeHtml(srcset) + '" sizes="(max-width: 640px) 92vw, (max-width: 1120px) 46vw, 440px" alt="' + escapeHtml(c.title) + '" width="800" height="450" loading="lazy" decoding="async" />',
+          '    <span class="case-media-badge">' + (c.url ? "查看详情" : "查看原图") + "</span>",
           "  </button>",
           '  <div class="case-meta">',
           '    <div class="case-plat-row">',
           '      <span>' + escapeHtml(c.platform + (c.category ? " · " + c.category : "")) + "</span>",
           '      <span>' + escapeHtml(c.creator) + "</span>",
           "    </div>",
-          '    <h3 class="case-name">' + escapeHtml(c.shortTitle) + "</h3>",
+          '    <h3 class="case-name">' + title + "</h3>",
           '    <div class="case-nums-row tnum">',
           '      <span class="case-amount">' + escapeHtml(c.amountDisplay) + "</span>",
           '      <span class="case-backers">' + escapeHtml(formatBackers(c.backers)) + "</span>",
@@ -177,21 +238,36 @@
     };
   }
 
-  // Home 12-case gallery
+  // Home gallery
   const homeGrid = document.querySelector("[data-home-cases]");
   if (homeGrid) {
     let activePlatform = "all";
     const tabBtns = document.querySelectorAll("[data-home-filter]");
+    const expand = document.querySelector("[data-home-expand]");
+    const toggle = expand.querySelector("button");
+    const previewSize = 12;
+    let expanded = false;
 
     function updateHomeGrid() {
-      const filtered =
-        activePlatform === "all" ? cases : cases.filter((c) => c.platform === activePlatform);
-      renderCaseCards(homeGrid, filtered);
+      const filtered = byPlatform(activePlatform);
+      renderCaseCards(homeGrid, expanded ? filtered : filtered.slice(0, previewSize));
+      expand.hidden = filtered.length <= previewSize;
+      toggle.setAttribute("aria-expanded", String(expanded));
+      if (!expand.hidden) toggle.textContent = expanded ? "收起项目 ↑" : "展开其余 " + (filtered.length - previewSize) + " 个项目 ↓";
     }
+
+    toggle.addEventListener("click", () => {
+      expanded = !expanded;
+      updateHomeGrid();
+      const target = expanded ? homeGrid.children[previewSize] : document.getElementById("cases");
+      target.scrollIntoView({ block: "start" });
+      if (expanded) target.querySelector("button").focus({ preventScroll: true });
+    });
 
     tabBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         activePlatform = btn.getAttribute("data-home-filter") || "all";
+        expanded = false;
         tabBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
         updateHomeGrid();
       });
@@ -213,10 +289,7 @@
     const countEl = document.querySelector("[data-catalog-count]");
 
     function updateCatalog() {
-      let list = cases.slice();
-      if (activePlatform !== "all") {
-        list = list.filter((c) => c.platform === activePlatform);
-      }
+      let list = byPlatform(activePlatform).slice();
       if (query.trim()) {
         const q = query.trim().toLowerCase();
         list = list.filter(
@@ -224,12 +297,11 @@
             c.title.toLowerCase().includes(q) ||
             c.shortTitle.toLowerCase().includes(q) ||
             c.creator.toLowerCase().includes(q) ||
-            (c.category || "").toLowerCase().includes(q)
+            (c.category || "").toLowerCase().includes(q) ||
+            (c.description || "").toLowerCase().includes(q)
         );
       }
-      if (activeSort === "amount-desc") {
-        list.sort((a, b) => (b.amountUsdApprox || 0) - (a.amountUsdApprox || 0));
-      } else if (activeSort === "backers-desc") {
+      if (activeSort === "backers-desc") {
         list.sort((a, b) => (b.backers || 0) - (a.backers || 0));
       }
 
