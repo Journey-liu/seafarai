@@ -135,45 +135,7 @@
   }
 
   /* ========================================================================
-     3. Hero 9-Project Multi-KV Collage Wall
-     ======================================================================== */
-  const kvWall = document.querySelector("[data-kv-wall]");
-  if (kvWall && cases.length) {
-    const wallCases = cases.slice(0, 9);
-    kvWall.innerHTML = wallCases
-      .map((c, idx) => {
-        const small = c.thumbSmall || c.thumb;
-        const srcset = small !== c.thumb ? small + " 400w, " + c.thumb + " 800w" : c.thumb + " 800w";
-        return [
-          '<button type="button" class="kv-tile" data-kv-open="' + idx + '" aria-label="查看 ' + escapeHtml(c.shortTitle) + ' 原页截图">',
-          '  <img src="' + escapeHtml(c.thumb) + '" srcset="' + escapeHtml(srcset) + '" sizes="(max-width: 640px) 45vw, 280px" alt="' + escapeHtml(c.title) + '" width="800" height="450" />',
-          '  <span class="kv-tile-cap">',
-          '    <span class="kv-tile-name">' + escapeHtml(c.shortTitle) + "</span>",
-          '    <span class="kv-tile-amt tnum">' + escapeHtml(c.amountDisplay) + "</span>",
-          "  </span>",
-          "</button>"
-        ].join("");
-      })
-      .join("");
-
-    kvWall.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-kv-open]");
-      if (!btn) return;
-      openLightbox(wallCases.map(caseToLightboxItem), Number(btn.getAttribute("data-kv-open")));
-    });
-  }
-
-  // Clickable Service Showcase Images
-  document.querySelectorAll("[data-service-case]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const id = btn.getAttribute("data-service-case");
-      const idx = cases.findIndex((c) => c.id === id);
-      if (idx >= 0) openLightbox(cases.map(caseToLightboxItem), idx);
-    });
-  });
-
-  /* ========================================================================
-     4. Case Cards Renderer (Home & Campaigns Page)
+     3. Case Cards Renderer (Home & Campaigns Page)
      ======================================================================== */
   function renderCaseCards(container, list) {
     if (!list.length) {
