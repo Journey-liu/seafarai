@@ -24,6 +24,15 @@
     "markUrl": "https://www.google.com/"
   },
   {
+    "file": "indiegogo-icon.png",
+    "name": "Indiegogo",
+    "kind": "colour",
+    "source": "https://d33v4339jhl8k0.cloudfront.net/docs/assets/602e22fb6f44a32676aad7e4/images/68e61e26e6ccaf7bc6a831da/site-icon.png",
+    "url": "https://help.indiegogo.com/article/684-using-official-badges-and-logos-for-social-media",
+    "trademark": true,
+    "markUrl": "https://www.indiegogo.com/"
+  },
+  {
     "file": "kickstarter-icon.svg",
     "icon": "logos:kickstarter-icon",
     "name": "Kickstarter",
@@ -34,6 +43,15 @@
     "url": "https://github.com/gilbarbara/logos",
     "trademark": true,
     "markUrl": "https://www.kickstarter.com/"
+  },
+  {
+    "file": "makuake-icon.ico",
+    "name": "Makuake",
+    "kind": "colour",
+    "source": "https://www.makuake.co.jp/favicon.ico",
+    "url": "https://www.makuake.co.jp/service/makuake/",
+    "trademark": true,
+    "markUrl": "https://www.makuake.com/"
   },
   {
     "file": "meta-icon.svg",
