@@ -206,25 +206,6 @@ window.SEAFAR_DATA = {
       url: ""
     },
     {
-      id: "keychron-q5-pro",
-      title: "Keychron Q5 Pro - QMK Custom Wireless Mechanical Keyboard",
-      shortTitle: "Keychron Q5 Pro 无线机械键盘",
-      category: "桌面外设",
-      description: "无线机械键盘，支持热插拔和多设备切换",
-      creator: "Keychron",
-      platform: "Kickstarter",
-      endDate: "2023-06-30",
-      currency: "USD",
-      amountDisplay: "US$354,938.50",
-      amountUsdApprox: 354938.5,
-      backers: 1556,
-      url: "https://www.kickstarter.com/projects/keytron/keychron-q5-pro-qmk-custom-wireless-mechanical-keyboard",
-      creatorUrl: "https://www.kickstarter.com/projects/keytron/keychron-q5-pro-qmk-custom-wireless-mechanical-keyboard/creator",
-      thumb: "assets/images/cases/thumbs/keychron-q5-pro.webp",
-      thumbSmall: "assets/images/cases/thumbs/keychron-q5-pro-400.webp",
-      fullImage: "assets/images/cases/full/keychron-q5-pro.avif"
-    },
-    {
       id: "sleap",
       title: "Sleap™ - Micro Designed & Softest Bluetooth Sleep Earbuds",
       shortTitle: "Sleap™ 蓝牙睡眠耳机",
