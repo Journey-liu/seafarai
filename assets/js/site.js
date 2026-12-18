@@ -391,13 +391,11 @@
       '    <a class="contact-mail" data-contact-email></a>',
       '  </div>',
       '</div>',
-      '<a class="contact-qr" target="_blank" rel="noopener noreferrer" aria-label="查看微信二维码原图">',
+      '<div class="contact-qr">',
       '  <img width="912" height="1355" alt="微信扫码添加好友" />',
-      '</a>'
+      '</div>'
     ].join("");
-    const qr = contact.querySelector(".contact-qr");
-    qr.href = wechatQr;
-    qr.querySelector("img").src = wechatQr;
+    contact.querySelector(".contact-qr img").src = wechatQr;
     contact.querySelector("[data-wechat-id]").textContent = wechat;
     contact.querySelector(".contact-mail").textContent = email;
     document.querySelectorAll("[data-contact-email]").forEach((link) => {
