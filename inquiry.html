@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/gallery.css" />
+  <link rel="stylesheet" href="assets/css/gallery.css?v=20261218-inquiry" />
 </head>
 <body>
   <a class="sr-only" href="#main">跳到正文</a>
@@ -64,105 +64,78 @@
     </div>
   </header>
 
-  <main id="main">
-    <section class="page-hero">
-      <div class="wrap">
-        <span class="sec-kicker">Project Inquiry</span>
-        <h1>提交项目信息</h1>
-        <p>
-          所有咨询均由本人直接查看。填写产品与阶段背景后，可一键生成标准项目摘要直接发给我评估。
-        </p>
-      </div>
-    </section>
+  <main id="main" class="wrap inquiry-page">
+    <header class="page-hero">
+      <span class="sec-kicker">Project Inquiry</span>
+      <h1>提交项目信息</h1>
+      <p>
+        所有咨询均由本人直接查看。填写产品与阶段背景后，可一键生成标准项目摘要直接发给我评估。
+      </p>
+    </header>
 
-    <section style="background: #ffffff;">
-      <div class="wrap inquiry-grid">
-        <aside class="inquiry-notes">
-          <div class="note-block">
-            <h2>建议提供的信息</h2>
-            <ul>
-              <li>产品形态与核心卖点（附图文或视频链接更佳）</li>
-              <li>当前样机阶段（概念 / 手板 / 功能样机 / 量产）</li>
-              <li>目标平台（Kickstarter / Indiegogo / Makuake）与时间窗口</li>
-              <li>合作需求（全案代操 / 单项广告投放）与大致预算</li>
-            </ul>
-          </div>
+    <form class="inquiry-form" data-inquiry-form novalidate>
+      <div class="form-row-2">
+        <div class="field">
+          <label for="name">你的称呼 *</label>
+          <input id="name" name="name" type="text" required placeholder="例如：陈先生 / 品牌负责人" />
+        </div>
 
-          <div class="note-block">
-            <h2>个人直连，不经转包</h2>
-            <p>
-              不设销售转述，也不会将你的项目资料发给外部代理。看完资料后直接反馈可行性、准备周期与起步建议。
-            </p>
-          </div>
-        </aside>
-
-        <div>
-          <form class="inquiry-form" data-inquiry-form novalidate>
-            <div class="form-row-2">
-              <div class="field">
-                <label for="name">你的称呼 *</label>
-                <input id="name" name="name" type="text" required placeholder="例如：陈先生 / 品牌负责人" />
-              </div>
-
-              <div class="field">
-                <label for="contact">微信或邮箱 *</label>
-                <input id="contact" name="contact" type="text" required placeholder="方便本人直接回复" />
-              </div>
-            </div>
-
-            <div class="form-row-2">
-              <div class="field">
-                <label for="service">希望咨询的服务 *</label>
-                <select id="service" name="service" required>
-                  <option value="">请选择合作方向</option>
-                  <option value="全案众筹运营（含预热与投流）">全案众筹运营（含预热与投流）</option>
-                  <option value="单项海外广告投放（Meta / Google）">单项海外广告投放（Meta / Google）</option>
-                  <option value="前期可行性与定价评估">前期可行性与定价评估</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="stage">产品当前阶段 *</label>
-                <select id="stage" name="stage" required>
-                  <option value="">请选择样机进度</option>
-                  <option value="已有可实拍功能样机">已有可实拍功能样机</option>
-                  <option value="小批试产 / 即将完成功能样机">小批试产 / 即将完成功能样机</option>
-                  <option value="结构设计 / 外观手板阶段">结构设计 / 外观手板阶段</option>
-                  <option value="已有现货或成熟产品拟二次出海">已有现货或成熟产品拟二次出海</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="timeline">计划上线时间与预算区间</label>
-              <input id="timeline" name="timeline" type="text" placeholder="例如：计划 2 个月后上 Kickstarter，初步广告预算 $15k–$30k" />
-            </div>
-
-            <div class="field">
-              <label for="details">产品简介与资料链接 *</label>
-              <textarea
-                id="details"
-                name="details"
-                required
-                placeholder="简要介绍产品解决什么问题、目标定价区间、是否有官网 / 文档 / 视频链接等。"
-              ></textarea>
-            </div>
-
-            <div class="form-footer">
-              <span class="form-hint">提交后将在下方生成结构化项目摘要，方便直接发送。</span>
-              <button type="submit" class="btn btn-yellow">生成项目评估摘要</button>
-            </div>
-
-            <div class="form-result" data-form-result aria-live="polite">
-              <h3>项目摘要已生成</h3>
-              <p>当前为静态展示版本，可直接复制以下内容发给本人沟通；后续接入在线表单或专属邮箱后可一键直投。</p>
-              <pre data-summary-text></pre>
-              <button type="button" class="btn btn-outline btn-sm" data-copy-summary>复制项目摘要</button>
-            </div>
-          </form>
+        <div class="field">
+          <label for="contact">微信或邮箱 *</label>
+          <input id="contact" name="contact" type="text" required placeholder="方便本人直接回复" />
         </div>
       </div>
-    </section>
+
+      <div class="form-row-2">
+        <div class="field">
+          <label for="service">希望咨询的服务 *</label>
+          <select id="service" name="service" required>
+            <option value="">请选择合作方向</option>
+            <option value="全案众筹运营（含预热与投流）">全案众筹运营（含预热与投流）</option>
+            <option value="单项海外广告投放（Meta / Google）">单项海外广告投放（Meta / Google）</option>
+            <option value="前期可行性与定价评估">前期可行性与定价评估</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="stage">产品当前阶段 *</label>
+          <select id="stage" name="stage" required>
+            <option value="">请选择样机进度</option>
+            <option value="已有可实拍功能样机">已有可实拍功能样机</option>
+            <option value="小批试产 / 即将完成功能样机">小批试产 / 即将完成功能样机</option>
+            <option value="结构设计 / 外观手板阶段">结构设计 / 外观手板阶段</option>
+            <option value="已有现货或成熟产品拟二次出海">已有现货或成熟产品拟二次出海</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="timeline">计划上线时间与预算区间</label>
+        <input id="timeline" name="timeline" type="text" placeholder="例如：计划 2 个月后上 Kickstarter，初步广告预算 $15k–$30k" />
+      </div>
+
+      <div class="field">
+        <label for="details">产品简介与资料链接 *</label>
+        <textarea
+          id="details"
+          name="details"
+          required
+          placeholder="简要介绍产品解决什么问题、目标定价区间、是否有官网 / 文档 / 视频链接等。"
+        ></textarea>
+      </div>
+
+      <div class="form-footer">
+        <span class="form-hint">提交后将在下方生成结构化项目摘要，方便直接发送。</span>
+        <button type="submit" class="btn btn-yellow">生成项目评估摘要</button>
+      </div>
+
+      <div class="form-result" data-form-result aria-live="polite">
+        <h3>项目摘要已生成</h3>
+        <p>当前为静态展示版本，可直接复制以下内容发给本人沟通；后续接入在线表单或专属邮箱后可一键直投。</p>
+        <pre data-summary-text></pre>
+        <button type="button" class="btn btn-outline btn-sm" data-copy-summary>复制项目摘要</button>
+      </div>
+    </form>
   </main>
 
   <footer class="site-footer">

@@ -1049,48 +1049,13 @@ button {
   width: 220px;
 }
 
-.inquiry-grid {
-  display: grid;
-  grid-template-columns: minmax(280px, 4.4fr) minmax(0, 7.6fr);
-  gap: clamp(32px, 5vw, 72px);
-  padding: 16px 0 clamp(68px, 8vw, 104px);
-  align-items: start;
+.inquiry-page {
+  max-width: 816px;
+  padding-bottom: clamp(68px, 8vw, 104px);
 }
 
-.inquiry-notes {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.note-block {
-  padding: 22px 24px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-}
-
-.note-block h2 {
-  margin: 0 0 10px;
-  font-size: 16px;
-  font-weight: 700;
-  color: #000000;
-}
-
-.note-block p,
-.note-block li {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.75;
-  color: var(--ink-2);
-}
-
-.note-block ul {
-  margin: 0;
-  padding-left: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+.inquiry-page .page-hero p {
+  max-width: none;
 }
 
 .inquiry-form {
@@ -1354,8 +1319,7 @@ button {
     background-size: 100% 100%, 100% 100%, cover;
   }
 
-  .services-pair,
-  .inquiry-grid {
+  .services-pair {
     grid-template-columns: 1fr;
   }
 
