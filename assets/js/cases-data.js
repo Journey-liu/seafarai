@@ -3,12 +3,12 @@
  * 补充新案例时，直接按相同格式追加到 cases 数组即可。
  */
 window.SEAFAR_DATA = {
-  // 真实联系信息确定后填入此处
+  // 公开联系方式
   config: {
-    wechat: "",
-    email: "",
-    wechatQr: "",
-    formEndpoint: ""
+    wechat: "seafar_wei",
+    email: "contact@seafarai.com",
+    wechatQr: "assets/images/seafar-wechat.jpg",
+    formEndpoint: "https://script.google.com/macros/s/AKfycbyH9MbNyAJ6cEC0Cdq6Y5X4iOe6AnnzVyz1FGaWBUOZQxz61M7Bk3Qu5EZrVfK0LH5oig/exec"
   },
 
   // 消费科技众筹项目（页面按折算美元金额排序）

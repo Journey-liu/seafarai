@@ -376,71 +376,178 @@
     });
   }
 
+  // Shared contact details on the home, campaign and inquiry pages.
+  const contact = document.querySelector("[data-contact-methods]");
+  if (contact) {
+    const { wechat, email, wechatQr } = data.config;
+    contact.innerHTML = [
+      '<div class="contact-links">',
+      '  <div><span class="contact-label">微信扫码</span>',
+      '    <div class="contact-id"><span data-wechat-id></span>',
+      '      <button type="button" class="contact-copy" aria-label="复制微信号" aria-live="polite">复制</button>',
+      '    </div>',
+      '  </div>',
+      '  <div><span class="contact-label">邮件咨询</span>',
+      '    <a class="contact-mail" data-contact-email></a>',
+      '  </div>',
+      '</div>',
+      '<a class="contact-qr" target="_blank" rel="noopener noreferrer" aria-label="查看微信二维码原图">',
+      '  <img width="912" height="1355" alt="微信扫码添加好友" />',
+      '</a>'
+    ].join("");
+    const qr = contact.querySelector(".contact-qr");
+    qr.href = wechatQr;
+    qr.querySelector("img").src = wechatQr;
+    contact.querySelector("[data-wechat-id]").textContent = wechat;
+    contact.querySelector(".contact-mail").textContent = email;
+    document.querySelectorAll("[data-contact-email]").forEach((link) => {
+      link.href = "mailto:" + email;
+    });
+
+    const copy = contact.querySelector(".contact-copy");
+    let resetCopy;
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(wechat);
+        copy.textContent = "已复制";
+      } catch (_) {
+        const range = document.createRange();
+        range.selectNodeContents(contact.querySelector("[data-wechat-id]"));
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        copy.textContent = "请手动复制";
+      }
+      window.clearTimeout(resetCopy);
+      resetCopy = window.setTimeout(() => { copy.textContent = "复制"; }, 2200);
+    });
+  }
+
   /* ========================================================================
-     6. Inquiry Form — Clean Brief Generator
+     6. Inquiry Form
      ======================================================================== */
   const inquiryForm = document.querySelector("[data-inquiry-form]");
   if (inquiryForm) {
-    const resultBox = document.querySelector("[data-form-result]");
-    const summaryPre = document.querySelector("[data-summary-text]");
-    const copyBtn = document.querySelector("[data-copy-summary]");
+    const endpoint = data.config.formEndpoint;
+    const submitBtn = inquiryForm.querySelector('[type="submit"]');
+    const submitLabel = endpoint ? "提交项目" : "生成项目摘要";
+    if (!endpoint) {
+      inquiryForm.querySelector(".form-hint").textContent = "生成摘要后，请通过微信或邮件发给我。";
+    }
+    const resultBox = inquiryForm.querySelector("[data-form-result]");
+    const summaryPre = resultBox.querySelector("[data-summary-text]");
+    const copyBtn = resultBox.querySelector("[data-copy-summary]");
+    const fields = Array.from(inquiryForm.querySelectorAll(".field [name]"));
+    const choices = new Map();
+    for (const field of fields) {
+      if (field.options) choices.set(field, Array.from(field.options, (option) => option.value));
+    }
+
+    // Keep retries idempotent in this tab, without saving personal details to browser storage.
+    const attempts = new Map();
+    function newId() {
+      if (crypto.randomUUID) return crypto.randomUUID();
+      const bytes = crypto.getRandomValues(new Uint8Array(16));
+      bytes[6] = (bytes[6] & 0x0f) | 0x40;
+      bytes[8] = (bytes[8] & 0x3f) | 0x80;
+      const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+      return hex.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, "$1-$2-$3-$4-$5");
+    }
+
+    async function sendInquiry(payload, id) {
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 25000);
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          credentials: "omit",
+          redirect: "follow",
+          referrerPolicy: "no-referrer",
+          signal: controller.signal,
+          body: JSON.stringify({ id, ...payload })
+        });
+        if (!response.ok) return false;
+        const receipt = await response.json();
+        return receipt?.ok === true && receipt.id === id;
+      } catch (_) {
+        return false;
+      } finally {
+        window.clearTimeout(timeout);
+      }
+    }
+
+    inquiryForm.addEventListener("input", (e) => {
+      if (!fields.includes(e.target) || e.target.disabled) return;
+      e.target.setCustomValidity("");
+      resultBox.classList.remove("is-visible");
+      submitBtn.textContent = submitLabel;
+      submitBtn.disabled = false;
+    });
 
     inquiryForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (submitBtn.disabled || inquiryForm.elements.website.value) return;
+
+      const payload = { website: "" };
+      for (const field of fields) {
+        const value = field.value.trim();
+        let error = "";
+        if (field.required && !value) error = "请填写此项。";
+        if (choices.has(field) && !choices.get(field).includes(value)) error = "请选择列表中的选项。";
+        if (field.maxLength > 0 && value.length > field.maxLength) error = "内容过长，请精简后再提交。";
+        field.setCustomValidity(error);
+        payload[field.name] = value;
+      }
       if (!inquiryForm.reportValidity()) return;
 
-      const fd = new FormData(inquiryForm);
-      const payload = {
-        name: String(fd.get("name") || "").trim(),
-        contact: String(fd.get("contact") || "").trim(),
-        service: String(fd.get("service") || "").trim(),
-        stage: String(fd.get("stage") || "").trim(),
-        timeline: String(fd.get("timeline") || "").trim(),
-        details: String(fd.get("details") || "").trim()
-      };
+      resultBox.classList.remove("is-visible");
+      let received = false;
+      if (endpoint) {
+        const key = JSON.stringify(payload);
+        if (!attempts.has(key)) attempts.set(key, { id: newId(), received: false });
+        const attempt = attempts.get(key);
+        submitBtn.disabled = true;
+        submitBtn.textContent = "正在提交…";
+        fields.forEach((field) => { field.disabled = true; });
+        attempt.received = attempt.received || await sendInquiry(payload, attempt.id);
+        received = attempt.received;
+        fields.forEach((field) => { field.disabled = false; });
+        submitBtn.disabled = received;
+        submitBtn.textContent = received ? "已提交" : "重新提交";
+      }
 
-      const briefText = [
+      resultBox.querySelector("h3").textContent = received
+        ? "谢谢，已收到你的项目信息。"
+        : endpoint ? "提交遇到问题，填写内容已保留。" : "项目摘要已生成";
+      resultBox.querySelector("p").hidden = received;
+      resultBox.querySelector("[data-retry-hint]").hidden = !endpoint;
+      summaryPre.hidden = received;
+      summaryPre.textContent = [
         "【SeafarAI 项目评估信息】",
         "联系人：" + payload.name,
         "联系方式：" + payload.contact,
         "需求类型：" + payload.service,
         "当前阶段：" + payload.stage,
-        "计划上线时间：" + (payload.timeline || "待沟通"),
-        "产品与预算补充：" + payload.details
+        "上线时间与预算：" + (payload.timeline || "待沟通"),
+        "产品简介与资料链接：" + payload.details
       ].join("\n");
+      copyBtn.textContent = "复制项目摘要";
+      resultBox.classList.add("is-visible");
+      resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+    submitBtn.textContent = submitLabel;
+    submitBtn.disabled = false;
 
-      const endpoint = (data.config && data.config.formEndpoint) || "";
-      if (endpoint) {
-        try {
-          await fetch(endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify(payload)
-          });
-        } catch (_) {
-          // Graceful fallback
-        }
-      }
-
-      if (summaryPre) summaryPre.textContent = briefText;
-      if (resultBox) {
-        resultBox.classList.add("is-visible");
-        resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(summaryPre.textContent);
+        copyBtn.textContent = "已复制项目摘要";
+        window.setTimeout(() => { copyBtn.textContent = "复制项目摘要"; }, 2200);
+      } catch (_) {
+        summaryPre.hidden = false;
+        copyBtn.textContent = "请手动选中复制";
       }
     });
-
-    if (copyBtn && summaryPre) {
-      copyBtn.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(summaryPre.textContent || "");
-          copyBtn.textContent = "已复制项目摘要";
-          window.setTimeout(() => {
-            copyBtn.textContent = "复制项目摘要";
-          }, 2200);
-        } catch (_) {
-          copyBtn.textContent = "请手动选中复制";
-        }
-      });
-    }
   }
 })();

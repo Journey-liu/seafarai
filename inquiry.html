@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/gallery.css?v=20261218-inquiry" />
+  <link rel="stylesheet" href="assets/css/gallery.css?v=20261218-contact" />
 </head>
 <body>
   <a class="sr-only" href="#main">跳到正文</a>
@@ -40,6 +40,7 @@
         <a class="nav-link" href="index.html#cases">众筹案例</a>
         <a class="nav-link" href="index.html#proof">后台归因</a>
         <a class="nav-link" href="campaigns.html">更多案例</a>
+        <a class="nav-link" href="#consult">联系我</a>
       </nav>
 
       <div class="header-actions">
@@ -59,30 +60,33 @@
         <a href="index.html">返回首页</a>
         <a href="index.html#services">核心业务</a>
         <a href="campaigns.html">更多案例</a>
+        <a href="#consult">联系我</a>
         <a href="inquiry.html">提交项目评估</a>
       </div>
     </div>
   </header>
 
   <main id="main" class="wrap inquiry-page">
-    <header class="page-hero">
-      <span class="sec-kicker">Project Inquiry</span>
-      <h1>提交项目信息</h1>
-      <p>
-        所有咨询均由本人直接查看。填写产品与阶段背景后，可一键生成标准项目摘要直接发给我评估。
-      </p>
+    <header class="page-hero" id="consult">
+      <div class="inquiry-intro">
+        <span class="sec-kicker">Project Inquiry</span>
+        <h1>提交项目信息</h1>
+        <p>欢迎咨询广告投放或是海外众筹的全案运营业务。<br />联系时请附上产品链接、计划上线时间和推广目标。</p>
+      </div>
+      <div class="contact-methods" data-contact-methods></div>
     </header>
 
-    <form class="inquiry-form" data-inquiry-form novalidate>
+    <form class="inquiry-form" data-inquiry-form method="post" novalidate>
+      <input name="website" type="text" autocomplete="off" tabindex="-1" hidden />
       <div class="form-row-2">
         <div class="field">
           <label for="name">你的称呼 *</label>
-          <input id="name" name="name" type="text" required placeholder="例如：陈先生 / 品牌负责人" />
+          <input id="name" name="name" type="text" maxlength="100" required placeholder="例如：陈先生 / 品牌负责人" />
         </div>
 
         <div class="field">
           <label for="contact">微信或邮箱 *</label>
-          <input id="contact" name="contact" type="text" required placeholder="方便本人直接回复" />
+          <input id="contact" name="contact" type="text" maxlength="180" required placeholder="方便本人直接回复" />
         </div>
       </div>
 
@@ -111,7 +115,7 @@
 
       <div class="field">
         <label for="timeline">计划上线时间与预算区间</label>
-        <input id="timeline" name="timeline" type="text" placeholder="例如：计划 2 个月后上 Kickstarter，初步广告预算 $15k–$30k" />
+        <input id="timeline" name="timeline" type="text" maxlength="300" placeholder="例如：计划 2 个月后上 Kickstarter，初步广告预算 $15k–$30k" />
       </div>
 
       <div class="field">
@@ -119,19 +123,21 @@
         <textarea
           id="details"
           name="details"
+          maxlength="5000"
           required
-          placeholder="简要介绍产品解决什么问题、目标定价区间、是否有官网 / 文档 / 视频链接等。"
+          placeholder="请简要介绍产品卖点和推广目标，并附上产品链接、文档或视频。"
         ></textarea>
       </div>
 
       <div class="form-footer">
-        <span class="form-hint">提交后将在下方生成结构化项目摘要，方便直接发送。</span>
-        <button type="submit" class="btn btn-yellow">生成项目评估摘要</button>
+        <span class="form-hint">我会通过你留下的微信或邮箱回复。</span>
+        <button type="submit" class="btn btn-yellow" disabled>提交项目</button>
       </div>
+      <noscript>请开启 JavaScript 后提交，或直接联系微信 seafar_wei、邮箱 <a href="mailto:contact@seafarai.com">contact@seafarai.com</a>。</noscript>
 
       <div class="form-result" data-form-result aria-live="polite">
-        <h3>项目摘要已生成</h3>
-        <p>当前为静态展示版本，可直接复制以下内容发给本人沟通；后续接入在线表单或专属邮箱后可一键直投。</p>
+        <h3></h3>
+        <p><span data-retry-hint>请检查网络后重试，或</span>复制项目摘要，通过<a href="#consult">微信</a>或<a data-contact-email>邮件</a>联系我。</p>
         <pre data-summary-text></pre>
         <button type="button" class="btn btn-outline btn-sm" data-copy-summary>复制项目摘要</button>
       </div>
@@ -168,7 +174,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/cases-data.js"></script>
-  <script src="assets/js/site.js"></script>
+  <script src="assets/js/cases-data.js?v=20261218-contact"></script>
+  <script src="assets/js/site.js?v=20261218-contact"></script>
 </body>
 </html>
