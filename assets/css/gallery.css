@@ -435,6 +435,7 @@ button {
   background: #ffffff;
   padding: clamp(56px, 6.5vw, 88px) 0;
   border-top: 1px solid var(--line);
+  scroll-margin-top: 72px;
 }
 
 .sec-head {
@@ -500,8 +501,8 @@ button {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 28px;
-  padding: clamp(28px, 3.6vw, 48px);
+  gap: 24px;
+  padding: clamp(28px, 3.2vw, 42px);
   border-radius: var(--radius-lg);
   background: #ffffff;
   border: 2px solid #000000;
@@ -545,7 +546,7 @@ button {
 
 .service-big-title {
   margin: 0 0 12px;
-  font-size: clamp(2rem, 2.7vw, 2.65rem);
+  font-size: clamp(1.95rem, 2.55vw, 2.5rem);
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.03em;
@@ -553,8 +554,8 @@ button {
 
 .service-one-liner {
   margin: 0;
-  font-size: 15.5px;
-  line-height: 1.7;
+  font-size: 14.5px;
+  line-height: 1.75;
   color: var(--ink-2);
 }
 
@@ -565,35 +566,86 @@ button {
 .service-chips {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 12px;
 }
 
 .service-chip {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 13px 16px;
+  flex-direction: column;
+  gap: 6px;
+  padding: 15px 16px;
   border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--line);
+}
+
+.service-chip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.service-chip strong {
   font-size: 14.5px;
-  font-weight: 600;
-  color: #0a0a0a;
+  font-weight: 700;
+  color: #000000;
 }
 
 .service-chip small {
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   color: var(--ink-3);
 }
 
+.service-chip p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.62;
+  color: var(--ink-2);
+}
+
 .service-text-box.is-dark .service-chip {
-  background: #171717;
-  border-color: rgba(255, 255, 255, 0.12);
+  background: #151515;
+  border-color: rgba(255, 255, 255, 0.11);
+}
+
+.service-text-box.is-dark .service-chip strong {
   color: #ffffff;
 }
 
 .service-text-box.is-dark .service-chip small {
+  color: var(--yellow);
+}
+
+.service-text-box.is-dark .service-chip p {
+  color: #b5b5b5;
+}
+
+.service-box-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.service-box-foot strong {
+  color: #000000;
+  font-weight: 600;
+}
+
+.service-text-box.is-dark .service-box-foot {
+  border-top-color: rgba(255, 255, 255, 0.12);
+  color: #9e9e9e;
+}
+
+.service-text-box.is-dark .service-box-foot strong {
   color: var(--yellow);
 }
 
