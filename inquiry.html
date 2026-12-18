@@ -1,187 +1,194 @@
-<!doctype html>
-<html lang="zh-CN" data-type="service" data-radius="sharp" data-buttons="block" data-motion>
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SeafarAI：提交项目信息</title>
-<meta name="description" content="提交你的 Kickstarter 或 Indiegogo 众筹及海外广告投放信息，由 SeafarAI 本人查看并回复。">
-<meta property="og:type" content="website">
-<meta property="og:title" content="SeafarAI：提交项目信息">
-<meta property="og:description" content="提交产品简介、计划上线时间与预算范围，预约一对一众筹代操沟通。">
-<meta property="og:image" content="https://journey-liu.github.io/seafarai/share.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#dfdedb">
-<link rel="canonical" href="https://journey-liu.github.io/seafarai/inquiry.html">
-<meta name="site-kind" content="other">
-<meta name="page-type" content="service">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/icons/icon.css">
-<style>
-:root {
-  --p-bg: #dfdedb; --p-surface: #d3d2ce; --p-ink: #26251e; --p-muted: #5a5850;
-  --p-accent: #2456d6; --p-accent-ink: #ffffff; --p-action: #2456d6; --p-action-ink: #ffffff;
-  --p-inv-bg: #26251e; --p-inv-surface: #313029; --p-inv-ink: #dfdedb; --p-inv-muted: #9e9d99;
-  --p-inv-accent: #dfdedb; --p-inv-accent-ink: #26251e; --p-inv-action: #dfdedb; --p-inv-action-ink: #26251e;
-  --font-display: "Instrument Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei UI", sans-serif;
-  --font-text: "Instrument Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei UI", sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.028em;
-  --display-tracking-xl: -0.036em;
-  --display-stretch: 96%;
-  --ly-scale: 1.04;
-}
-</style>
-<style>
-  h1 { font-size: var(--t-h1); line-height: 1.12; }
-  main > section.form-sec {
-    padding-top: calc(var(--nav) + var(--s-8));
-  }
-  .form-panel {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--r-lg);
-    padding: var(--s-6);
-  }
-  .inquiry-notes { margin-top: var(--s-6); }
-  @media (min-width: 640px) and (max-width: 1023px) {
-    main > section.form-sec { --h: 2; }
-  }
-  @media (max-width: 639px) {
-    main > section.form-sec { --hm: 2; }
-    .form-panel { padding: var(--s-5); }
-  }
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>提交项目评估 · SeafarAI</title>
+  <meta name="description" content="向 SeafarAI 提交消费硬件众筹或海外广告投放需求，由本人直接评估产品阶段、预算区间与执行节奏。" />
+  <link rel="canonical" href="https://journey-liu.github.io/seafarai/inquiry.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="提交项目评估 · SeafarAI" />
+  <meta property="og:description" content="提交产品简介、样机阶段与时间计划，由本人直接回复初步评估。" />
+  <meta property="og:image" content="https://journey-liu.github.io/seafarai/share.jpg" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/gallery.css" />
 </head>
 <body>
-<header class="nav">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">跳到正文</a>
-    <a class="nav__logo" href="index.html"><span class="mark" data-mark="dots" aria-hidden="true"></span>SeafarAI</a>
-    <nav class="nav__links" aria-label="主导航">
-      <div class="nav__item"><a class="nav__link" href="index.html#services">服务</a></div>
-      <div class="nav__item"><a class="nav__link" href="campaigns.html">更多案例</a></div>
-      <div class="nav__item"><a class="nav__link" href="index.html#proof">来源记录</a></div>
-      <div class="nav__item"><a class="nav__link" href="index.html#faq">常见问题</a></div>
-    </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="inquiry.html" aria-current="page">提交项目</a>
-    </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="打开菜单">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
-  </div>
-</header>
+  <a class="sr-only" href="#main">跳到正文</a>
 
-<main id="top">
-  <section class="section form-sec" aria-labelledby="inq-h">
-    <div class="wrap grid grid--top">
-      <div class="span-5">
-        <div class="section-head" style="margin-bottom:0;">
-          <h1 id="inq-h">提交项目</h1>
-          <p>填写产品基本情况、样机状态与计划上线时间。资料由本人查看，确认适合合作后再沟通分工与报价。</p>
-        </div>
-        <ul class="rows inquiry-notes">
-          <li><span class="rows__name">接收人</span><span class="rows__value">SeafarAI 本人</span></li>
-          <li><span class="rows__name">服务范围</span><span class="rows__value">全案运营 / 广告投放</span></li>
-          <li><span class="rows__name">资料用途</span><span class="rows__value">仅用于前期评估</span></li>
-        </ul>
-      </div>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="返回 SeafarAI 首页">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M15.2 4.5L5.8 25.5H15.2V4.5Z" fill="#111317"/>
+          <path d="M17.4 9.5V20.2L22.5 15.2L17.4 9.5Z" fill="#111317"/>
+          <path d="M23.5 16.3L15.8 25.5H20.6L26.2 19.2L23.5 16.3Z" fill="#C84724"/>
+          <path d="M17.4 9.5L22.5 15.2L24.7 13L17.4 9.5Z" fill="#C84724"/>
+        </svg>
+        <span>SeafarAI</span>
+      </a>
 
-      <div class="form-panel span-6 start-7">
-        <!-- Stand-in mailto on .example until client supplies real email or data-endpoint -->
-        <form class="form" action="mailto:hello@seafarai.example" method="post" enctype="text/plain" data-endpoint="" data-sent="项目信息已提交，我会在查看后回复。" data-failed="发送失败，请稍后重试或直接通过邮件联系。" novalidate>
-          <div class="field">
-            <label for="f-name">称呼</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
-            <p class="field__error" id="f-name-err" hidden>请填写你的称呼。</p>
-          </div>
-          <div class="field">
-            <label for="f-email">电子邮箱</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
-            <p class="field__error" id="f-email-err" hidden>请填写包含 @ 的电子邮箱地址。</p>
-          </div>
-          <div class="field">
-            <label for="f-wechat">微信号（选填）</label>
-            <input id="f-wechat" name="wechat" type="text" autocomplete="off">
-          </div>
-          <div class="field">
-            <label for="f-service">合作方式</label>
-            <select id="f-service" name="service">
-              <option value="全案众筹运营">全案众筹运营</option>
-              <option value="海外广告投放">海外广告投放</option>
-              <option value="前期评估">前期评估</option>
-            </select>
-          </div>
-          <div class="field field--full">
-            <label for="f-timeline">计划上线时间与预算（选填）</label>
-            <input id="f-timeline" name="timeline" type="text" autocomplete="off">
-          </div>
-          <div class="field field--full">
-            <label for="f-notes">产品简介与链接</label>
-            <textarea id="f-notes" name="notes" required aria-describedby="f-notes-err"></textarea>
-            <p class="field__error" id="f-notes-err" hidden>请简要写明产品内容、样机状态或相关链接。</p>
-          </div>
-          <div class="btn-row">
-            <button class="btn btn--primary" type="submit">提交项目</button>
-          </div>
-          <p class="form__status" role="status" data-form-status></p>
-          <p class="t-small muted">当前未接入后端接口，提交将调用本机邮件客户端发送。</p>
-        </form>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="index.html#services">核心服务</a>
+        <a class="nav-link" href="index.html#cases">众筹案例</a>
+        <a class="nav-link" href="index.html#proof">后台归因</a>
+        <a class="nav-link" href="index.html#process">合作流程</a>
+        <a class="nav-link" href="campaigns.html">更多案例</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="inquiry.html" aria-current="page">提交项目</a>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-label="打开导航菜单">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
       </div>
     </div>
-  </section>
-</main>
 
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">也可以先看案例</h2>
-        <p>在案例页可按 Kickstarter 与 Indiegogo 筛选全部 12 个已整理项目。</p>
-      </div>
-      <a class="link" href="campaigns.html">查看全部 12 个案例</a>
-    </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-6 stack-4">
-          <a class="nav__logo" href="index.html"><span class="mark" data-mark="dots" aria-hidden="true"></span>SeafarAI</a>
-          <p class="footer__lede">个人海外众筹代操与广告投放。</p>
-        </div>
-        <div class="span-3 start-7 footer__col">
-          <h3>页面</h3>
-          <ul>
-            <li><a href="index.html#services">服务</a></li>
-            <li><a href="campaigns.html">更多案例</a></li>
-            <li><a href="index.html#proof">来源记录</a></li>
-            <li><a href="index.html#faq">常见问题</a></li>
-          </ul>
-        </div>
-        <div class="span-3 footer__col">
-          <h3>联系</h3>
-          <ul>
-            <li><a href="inquiry.html">提交项目</a></li>
-            <li><a href="mailto:hello@seafarai.example">发送邮件</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 SeafarAI</span>
-        <div class="socials"></div>
-        <span>产品名称及平台图标归各自所有者所有。</span>
+    <div class="mobile-drawer" data-mobile-drawer>
+      <div class="wrap mobile-drawer-links">
+        <a href="index.html">返回首页</a>
+        <a href="index.html#services">核心服务</a>
+        <a href="campaigns.html">更多案例</a>
+        <a href="inquiry.html">提交项目评估</a>
       </div>
     </div>
-  </div>
-</footer>
+  </header>
 
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="hero-kicker">SeafarAI · 项目初步评估</p>
+        <h1>提交你的项目信息</h1>
+        <p>
+          所有咨询均由本人直接查看。填写关键背景后，可一键生成标准项目摘要；确认上线直连表单或联系方式后即可直接发送。
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap inquiry-grid">
+        <aside class="inquiry-notes">
+          <div class="note-block">
+            <h2>哪些信息最有助于快速判断？</h2>
+            <ul>
+              <li>产品形态与核心卖点（如有图文或视频链接更好）</li>
+              <li>当前所处阶段（概念设计 / 手板 / 功能样机 / 量产中）</li>
+              <li>目标上线平台（Kickstarter / Indiegogo）与大致时间窗口</li>
+              <li>希望合作的范围（全案代操 / 单项广告投放）与大致推广预算</li>
+            </ul>
+          </div>
+
+          <div class="note-block">
+            <h2>个人代操的沟通方式</h2>
+            <p>
+              没有销售前置话术，也不会把你的项目资料群发给其他外包。看完资料后，我会直接反馈产品适不适合众筹、预估准备周期以及建议起步方式。
+            </p>
+          </div>
+        </aside>
+
+        <div>
+          <form class="inquiry-form" data-inquiry-form novalidate>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="name">你的称呼 *</label>
+                <input id="name" name="name" type="text" required placeholder="例如：陈先生 / 品牌负责人" />
+              </div>
+
+              <div class="field">
+                <label for="contact">微信或邮箱 *</label>
+                <input id="contact" name="contact" type="text" required placeholder="方便本人直接联系回信" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="service">希望咨询的服务 *</label>
+                <select id="service" name="service" required>
+                  <option value="">请选择合作方向</option>
+                  <option value="全案众筹运营（含预热与投流）">全案众筹运营（含预热与投流）</option>
+                  <option value="单项海外广告投放（Meta / Google）">单项海外广告投放（Meta / Google）</option>
+                  <option value="前期可行性与定价评估">前期可行性与定价评估</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="stage">产品当前阶段 *</label>
+                <select id="stage" name="stage" required>
+                  <option value="">请选择样机进度</option>
+                  <option value="已有可实拍功能样机">已有可实拍功能样机</option>
+                  <option value="小批试产 / 即将完成功能样机">小批试产 / 即将完成功能样机</option>
+                  <option value="结构设计 / 外观手板阶段">结构设计 / 外观手板阶段</option>
+                  <option value="已有现货或成熟产品拟二次出海">已有现货或成熟产品拟二次出海</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="timeline">计划上线时间与预算区间</label>
+              <input id="timeline" name="timeline" type="text" placeholder="例如：计划 2 个月后上 Kickstarter，初步广告预算 $15k–$30k" />
+            </div>
+
+            <div class="field">
+              <label for="details">产品简介与资料链接 *</label>
+              <textarea
+                id="details"
+                name="details"
+                required
+                placeholder="简要介绍产品解决什么问题、目标定价区间、是否有官网 / 飞书文档 / 视频链接等。"
+              ></textarea>
+            </div>
+
+            <div class="form-footer">
+              <span class="form-hint">提交后将在下方生成结构化项目摘要，方便直接发送。</span>
+              <button type="submit" class="btn btn-primary">生成项目评估摘要</button>
+            </div>
+
+            <div class="form-result" data-form-result aria-live="polite">
+              <h3>项目摘要已生成</h3>
+              <p>当前为静态展示版本，可直接复制以下内容发给本人沟通；后续接入在线表单或专属邮箱后可一键直投。</p>
+              <pre data-summary-text></pre>
+              <button type="button" class="btn btn-outline btn-sm" data-copy-summary>复制项目摘要</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <a class="brand" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M15.2 4.5L5.8 25.5H15.2V4.5Z" fill="#111317"/>
+            <path d="M17.4 9.5V20.2L22.5 15.2L17.4 9.5Z" fill="#111317"/>
+            <path d="M23.5 16.3L15.8 25.5H20.6L26.2 19.2L23.5 16.3Z" fill="#C84724"/>
+            <path d="M17.4 9.5L22.5 15.2L24.7 13L17.4 9.5Z" fill="#C84724"/>
+          </svg>
+          <span>SeafarAI</span>
+        </a>
+        <div class="footer-links">
+          <a href="index.html">首页</a>
+          <a href="index.html#services">核心服务</a>
+          <a href="campaigns.html">更多案例</a>
+          <a href="index.html#proof">后台归因</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 SeafarAI · 个人海外众筹运营与广告投放代操</span>
+        <span>页面展示的产品名称与平台图标归各自权利方所有</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/cases-data.js"></script>
+  <script src="assets/js/site.js"></script>
 </body>
 </html>

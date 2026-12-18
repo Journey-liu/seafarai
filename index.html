@@ -1,544 +1,457 @@
-<!doctype html>
-<html lang="zh-CN" data-type="service" data-radius="sharp" data-buttons="block" data-motion>
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SeafarAI：个人海外众筹代操与广告投放</title>
-<meta name="description" content="SeafarAI 由本人一对一承接 Kickstarter 与 Indiegogo 消费科技项目全案众筹运营，以及 Meta、Google 广告投放。">
-<meta property="og:type" content="website">
-<meta property="og:title" content="SeafarAI：个人海外众筹代操与广告投放">
-<meta property="og:description" content="由本人一对一承接 Kickstarter 与 Indiegogo 硬件项目全案运营与 Meta、Google 广告投放。">
-<meta property="og:image" content="https://journey-liu.github.io/seafarai/share.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#dfdedb">
-<link rel="canonical" href="https://journey-liu.github.io/seafarai/">
-<meta name="site-kind" content="other">
-<meta name="page-type" content="service">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/icons/icon.css">
-<style>
-:root {
-  --p-bg: #dfdedb; --p-surface: #d3d2ce; --p-ink: #26251e; --p-muted: #5a5850;
-  --p-accent: #2456d6; --p-accent-ink: #ffffff; --p-action: #2456d6; --p-action-ink: #ffffff;
-  --p-inv-bg: #26251e; --p-inv-surface: #313029; --p-inv-ink: #dfdedb; --p-inv-muted: #9e9d99;
-  --p-inv-accent: #dfdedb; --p-inv-accent-ink: #26251e; --p-inv-action: #dfdedb; --p-inv-action-ink: #26251e;
-  --font-display: "Instrument Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei UI", sans-serif;
-  --font-text: "Instrument Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei UI", sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.028em;
-  --display-tracking-xl: -0.036em;
-  --display-stretch: 96%;
-  --ly-scale: 1.04;
-}
-</style>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
-<style>
-  /* CJK headings need slightly looser leading than Latin-only 1.02 */
-  .hero h1 { line-height: 1.14; }
-  h2, .t-h2 { line-height: 1.22; }
-  h3, .t-h3 { line-height: 1.3; }
-
-  /* Hero split: two 16:9 covers stacked inside 628x716 visual column */
-  .hero-stack {
-    display: grid;
-    grid-template-rows: 1fr 1fr;
-    gap: var(--s-3);
-    background: transparent;
-    border-radius: 0;
-  }
-  .hero-stack > a {
-    position: relative;
-    display: block;
-    overflow: hidden;
-    border-radius: var(--r-lg);
-    background: var(--surface);
-  }
-  .hero-stack > a > img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  @media (min-width: 640px) and (max-width: 1023px) {
-    .hero-stack {
-      display: grid;
-      grid-template-columns: 1fr;
-      grid-template-rows: 1fr 1fr;
-      flex: 1 1 0;
-      min-height: 0;
-    }
-    .hero-stack > a { min-height: 0; }
-    .hero-stack > a > img { position: absolute; inset: 0; object-position: 50% 45%; }
-  }
-  @media (max-width: 639px) {
-    .hero-stack { grid-template-rows: 1fr; }
-    .hero-stack > a:nth-child(2) { display: none; }
-  }
-
-  /* Services: 16:9 picture-develops film frame and real platform icons */
-  .develop {
-    margin: 0;
-    border-radius: var(--r-lg);
-    overflow: hidden;
-    aspect-ratio: 16 / 9;
-    background: var(--surface);
-  }
-  .develop > img { width: 100%; height: 100%; object-fit: cover; }
-  .tool-row {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--s-2);
-    margin-top: var(--s-5);
-  }
-  .tool-row .ic-chip { width: 100%; justify-content: center; border-radius: var(--r-sm); }
-
-  /* Work: 2 large tiles on screen 1; 3 tiles + 4 ruled index rows on screen 2 */
-  #work .tile { gap: var(--s-3); }
-  #work .tile__facts { margin-top: calc(-1 * var(--s-2)); }
-  .work-group-2 { display: grid; gap: var(--s-6); align-content: start; }
-  .work-rows > li { padding-block: 12px; }
-  .work-rows > li:first-child { padding-top: 0; }
-  .work-rows a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-1) var(--s-5); width: 100%; grid-column: 1 / -1; }
-  .work-rows a:hover .rows__name { color: var(--action); }
-
-  /* Dark-band peek-list: Kickstarter Backer Source screenshots */
-  #proof .rows > li { padding-block: 10px; }
-  #proof .rows > li:first-child { padding-top: 0; }
-  #proof .proof-frame {
-    background: #ffffff;
-    border: 1px solid var(--line);
-    padding: var(--s-4);
-  }
-  #proof .proof-frame > img.frame__img {
-    position: absolute;
-    inset: var(--s-4);
-    width: calc(100% - 2 * var(--s-4));
-    height: calc(100% - 2 * var(--s-4));
-    object-fit: contain;
-    object-position: center;
-    background: #ffffff;
-  }
-
-  /* Process and FAQ stacked 16:9 visuals (346*2 + 12 = 704px, exact 16:9 with zero text clip inside 708px window) */
-  .dual-media { display: grid; gap: var(--s-3); }
-  .dual-media > a { height: 346px; }
-
-  /* Keep footer close button aligned with button-styles rule at 768px */
-  @media (min-width: 640px) and (max-width: 899px) {
-    .closing__cta.close--type > .btn--xl {
-      width: auto;
-      height: var(--btn-h);
-      font: 500 var(--t-body)/1 var(--font-text);
-      letter-spacing: 0;
-    }
-  }
-
-  /* Tablet (640-1023): keep single-screen sections tight, avoid empty holes */
-  @media (min-width: 640px) and (max-width: 1023px) {
-    main > section .section-head { margin-bottom: var(--s-5); }
-    #services .rows > li,
-    #process .rows > li { padding-block: 10px; }
-    #proof .rows > li { padding-block: 7px; }
-    #proof .proof-frame { aspect-ratio: 16 / 10; min-height: 240px; max-height: 320px; }
-    .develop { max-height: 300px; }
-    .dual-media > a:nth-child(2) { display: none; }
-    .dual-media > a { height: auto; aspect-ratio: 16 / 9; max-height: 280px; }
-    #faq .dual-media > a { max-height: 240px; }
-    #faq .faq > .faq__item { padding: var(--s-3) 0; }
-    #faq .faq > .faq__item:first-child { padding-top: 0; }
-    main > section#work.g2 > .wrap {
-      grid-template-rows: auto auto;
-      row-gap: var(--s-7);
-    }
-    #work .work-group-2 { gap: var(--s-7); }
-    #work .work-rows > li { padding-block: 18px; }
-  }
-
-  /* Phone (<= 639): flush right edges, balanced fill and exact 1H / 2H rhythm */
-  @media (max-width: 639px) {
-    main > section.hero { padding-bottom: 48px; }
-    main > section .section-head { margin-bottom: var(--s-5); }
-    #services { --hm: 2; }
-    #services .section-head { margin-bottom: 40px; }
-    #services .rows > li { padding-block: 28px; gap: 10px var(--s-5); }
-    #services .rows > li:first-child { padding-top: 0; }
-    .develop { margin-top: 48px; aspect-ratio: 4 / 3; }
-    .tool-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
-    .tool-row .ic-chip { height: 48px; }
-    #work { --hm: 2; }
-    #work .section-head { margin-bottom: var(--s-3); }
-    #work .tile { gap: 6px; }
-    #work .tile__head > h3 { font-size: 16px; line-height: 1.25; }
-    #work .tile__facts { font-size: 13px; margin-top: 0; }
-    #work .work-group-2 { gap: var(--s-4); }
-    #work .work-rows > li { padding-block: 6px; }
-    #work .work-rows > li:first-child { padding-top: 0; }
-    .work-rows a { min-height: 44px; align-items: center; }
-    #proof { --hm: 2; }
-    #proof .rows > li { padding-block: 9px; }
-    #proof .proof-frame { aspect-ratio: 4 / 3; min-height: 240px; }
-    #process .section-head { margin-bottom: var(--s-4); }
-    #process .rows > li { padding-block: 7px; }
-    #process .rows > li > p { font-size: 16px; line-height: 1.4; }
-    #process .dual-media > a:nth-child(2) { display: none; }
-    #process .dual-media > a { height: auto; aspect-ratio: 16 / 9; }
-    #faq { --hm: 2; }
-    #faq .faq > .faq__item { padding: 26px 0; }
-    #faq .faq > .faq__item:first-child { padding-top: 0; }
-    #faq .dual-media { margin-top: var(--s-6); gap: var(--s-6); }
-    #faq .dual-media > a { height: auto; aspect-ratio: 4 / 3; }
-  }
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SeafarAI · 海外众筹全案运营与广告投放个人代操</title>
+  <meta name="description" content="SeafarAI 由本人一对一承接 Kickstarter、Indiegogo 消费硬件众筹全案运营与 Meta、Google 效果广告投放。收录 12 个消费科技项目与 10 组 Kickstarter Backer Source 后台归因记录。" />
+  <link rel="canonical" href="https://journey-liu.github.io/seafarai/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SeafarAI · 海外众筹全案运营与广告投放个人代操" />
+  <meta property="og:description" content="本人一对一承接 Kickstarter、Indiegogo 硬件众筹全案运营与 Meta、Google 广告投放。" />
+  <meta property="og:image" content="https://journey-liu.github.io/seafarai/share.jpg" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/gallery.css" />
 </head>
-<body>
-<!-- type: service (site-kind: other)
-     deal: palette stone-blueprint (#2 after swap-pastels clashed with warm hardware screenshots), type instrument, hero split (re-dealt from photo: no 1920px hero photo), nav nav-mega, footer footer-columns, close close-type, rhythm dark-band, buttons block, mark dots, radius sharp, grounds none
-     moments: picture-develops (film) in #services
-     voice: facts-only (register 1) with directness from hurried (12) -->
+<body id="top">
+  <a class="sr-only" href="#main">跳到正文</a>
 
-<header class="nav">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">跳到正文</a>
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>SeafarAI</a>
-    <nav class="nav__links" aria-label="主导航">
-      <div class="nav__item">
-        <a class="nav__link" href="#services">服务 <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <div class="menu-col span-4">
-              <p class="t-label">核心业务</p>
-              <a href="#services">全案众筹运营<span>Kickstarter 与 Indiegogo 全流程执行</span></a>
-              <a href="#services">海外广告投放<span>Meta 与 Google 效果广告与归因</span></a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="SeafarAI 首页">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M15.2 4.5L5.8 25.5H15.2V4.5Z" fill="#111317"/>
+          <path d="M17.4 9.5V20.2L22.5 15.2L17.4 9.5Z" fill="#111317"/>
+          <path d="M23.5 16.3L15.8 25.5H20.6L26.2 19.2L23.5 16.3Z" fill="#C84724"/>
+          <path d="M17.4 9.5L22.5 15.2L24.7 13L17.4 9.5Z" fill="#C84724"/>
+        </svg>
+        <span>SeafarAI</span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="#services">核心服务</a>
+        <a class="nav-link" href="#cases">众筹案例</a>
+        <a class="nav-link" href="#proof">后台归因</a>
+        <a class="nav-link" href="#process">合作流程</a>
+        <a class="nav-link" href="#faq">常见问题</a>
+        <a class="nav-link" href="campaigns.html">更多案例</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="inquiry.html">提交项目</a>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-label="打开导航菜单">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" data-mobile-drawer>
+      <div class="wrap mobile-drawer-links">
+        <a href="#services">核心服务</a>
+        <a href="#cases">众筹案例</a>
+        <a href="#proof">后台归因</a>
+        <a href="#process">合作流程</a>
+        <a href="#faq">常见问题</a>
+        <a href="campaigns.html">更多案例</a>
+        <a href="inquiry.html">提交项目评估 →</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 首屏：个人代操定位 + 完整 16:9 明星硬件项目展台 -->
+    <section class="hero" aria-label="概览与明星项目展示">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">SeafarAI · 个人独立海外众筹代操</p>
+          <h1 class="hero-title">海外众筹全案运营<br />与效果广告个人代操</h1>
+          <p class="hero-lead">
+            由本人一对一承接 Kickstarter、Indiegogo 消费硬件项目全案与 Meta、Google 效果广告投放。不经销售转手，不转包初级执行，从定位预热到上线盯盘全程直连。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="inquiry.html">提交项目评估</a>
+            <a class="btn btn-outline" href="#cases">浏览 12 个案例</a>
+          </div>
+          <div class="hero-facts">
+            <div>
+              <span class="hero-fact-val tnum">12 个</span>
+              <span class="hero-fact-label">收录消费硬件项目</span>
             </div>
-            <div class="menu-col span-4">
-              <p class="t-label">页面索引</p>
-              <a href="#process">合作步骤<span>从评估、预热到结案交接</span></a>
-              <a href="#proof">来源记录<span>10 组 Kickstarter 后台截图</span></a>
-              <a href="#faq">常见问题<span>准备周期、费用方式与样机要求</span></a>
+            <div>
+              <span class="hero-fact-val tnum">37%</span>
+              <span class="hero-fact-label">单项目后台归因最高占比</span>
+            </div>
+            <div>
+              <span class="hero-fact-val">1 对 1</span>
+              <span class="hero-fact-label">本人亲自策划与每日盯盘</span>
             </div>
           </div>
         </div>
-      </div>
-      <div class="nav__item"><a class="nav__link" href="campaigns.html">更多案例</a></div>
-      <div class="nav__item"><a class="nav__link" href="#proof">来源记录</a></div>
-      <div class="nav__item"><a class="nav__link" href="#faq">常见问题</a></div>
-    </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="inquiry.html">提交项目</a>
-    </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="打开菜单">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
-  </div>
-</header>
 
-<main id="top">
-  <!-- 1. Hero (split, 1 screen) -->
-  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
-    <div class="wrap">
-      <div class="hero-text grid hero-split">
-        <div class="hero-copy span-5">
-          <h1 id="hero-h">海外众筹代操与广告投放</h1>
-          <p class="hero__lead">SeafarAI 由本人一对一承接 Kickstarter 与 Indiegogo 硬件项目全案运营，以及 Meta、Google 广告投放。页面收录 12 个消费科技项目与 10 组后台来源截图。</p>
-          <div class="btn-row">
-            <a class="btn btn--primary" href="inquiry.html">提交项目</a>
-            <a class="btn btn--secondary" href="#work">查看案例</a>
+        <div class="hero-stage" data-hero-stage>
+          <button type="button" class="stage-frame-btn" data-stage-open aria-label="点击查看完整众筹页面截图">
+            <img
+              class="stage-img"
+              data-stage-img
+              src="assets/images/cases/thumbs/wokyis-m5.jpg"
+              alt="Wokyis M5: Your Most Powerful Mac mini Dock, Yet"
+              width="800"
+              height="450"
+              fetchpriority="high"
+            />
+            <span class="stage-zoom-hint">查看原页截图 ↗</span>
+          </button>
+
+          <div class="stage-caption">
+            <div class="stage-title-group">
+              <span class="stage-name" data-stage-name>Wokyis M5 复古扩展坞</span>
+              <span class="stage-sub" data-stage-sub>Kickstarter · Wokyis</span>
+            </div>
+            <div class="stage-metrics tnum">
+              <span class="stage-amount" data-stage-amount>HK$2,056,411</span>
+              <span class="stage-backers" data-stage-backers>1,669 位支持者</span>
+            </div>
           </div>
-          <dl class="hero-facts">
-            <div><dt>执行方式</dt><dd>个人一对一</dd></div>
-            <div><dt>服务范围</dt><dd>全案与投放</dd></div>
-            <div><dt>收录记录</dt><dd>12 个项目</dd></div>
-          </dl>
-        </div>
-        <div class="hero-visual hero-stack span-6 start-7" data-enter-media>
-          <a class="m-zoom" href="campaigns.html#wokyis-m5" aria-label="查看 Wokyis M5 项目，HK$2,056,411">
-            <img src="assets/images/cases/thumbs/wokyis-m5.jpg" srcset="assets/images/cases/thumbs/wokyis-m5-400.jpg 400w, assets/images/cases/thumbs/wokyis-m5.jpg 800w" sizes="(max-width: 639px) 342px, 628px" alt="Wokyis M5 Mac mini 复古扩展坞众筹封面" width="800" height="450" fetchpriority="high" data-source="client" data-subject="Wokyis M5">
-          </a>
-          <a class="m-zoom" href="campaigns.html#lumineyes" aria-label="查看 LuminEyes 项目，HK$1,658,915">
-            <img src="assets/images/cases/thumbs/lumineyes.jpg" srcset="assets/images/cases/thumbs/lumineyes-400.jpg 400w, assets/images/cases/thumbs/lumineyes.jpg 800w" sizes="(max-width: 639px) 342px, 628px" alt="LuminEyes 双光热敷护眼仪众筹封面" width="800" height="450" loading="lazy" data-source="client" data-subject="LuminEyes">
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- 2. Services + dealt moment picture-develops (1 screen) -->
-  <section class="section" id="services" aria-labelledby="services-h">
-    <div class="wrap grid grid--top">
-      <div class="span-6">
-        <div class="section-head">
-          <h2 id="services-h">两项服务。<span class="muted">由本人直接执行。</span></h2>
-          <p>全案运营与广告投放均可单独委托；策略、页面把关与账户操作不转包他人。</p>
-        </div>
-        <ul class="rows">
-          <li>
-            <span class="rows__name">全案众筹运营</span>
-            <span class="rows__value">Kickstarter · Indiegogo</span>
-            <p>账号规划、卖点梳理、页面文案与档位定价、提交审核，以及上线后的 Update、留言答疑与 Survey 衔接。</p>
-          </li>
-          <li>
-            <span class="rows__name">预热与渠道衔接</span>
-            <span class="rows__value">筹备期</span>
-            <p>预热落地页搭建、潜客名单收集与邮件触达，同步协调红人测评、媒体发稿与社群互推。</p>
-          </li>
-          <li>
-            <span class="rows__name">海外广告投放</span>
-            <span class="rows__value">Meta · Google</span>
-            <p>广告账户搭建、Pixel 与自定义来源链接归因、受众分层测试、素材文案迭代与日常放量调优。</p>
-          </li>
-          <li>
-            <span class="rows__name">单项广告代投</span>
-            <span class="rows__value">含独立站</span>
-            <p>适用于已有页面与素材的众筹项目或独立站，开投前先核对页面与价格档位再放测试预算。</p>
-          </li>
-        </ul>
-      </div>
-      <div class="span-6 start-7">
-        <figure class="develop" data-moment="picture-develops">
-          <img src="assets/images/cases/thumbs/memorycube-3d-ai-frame.jpg" srcset="assets/images/cases/thumbs/memorycube-3d-ai-frame-400.jpg 400w, assets/images/cases/thumbs/memorycube-3d-ai-frame.jpg 800w" sizes="(max-width: 639px) 342px, 628px" alt="MemoryCube 3D AI 相框产品众筹封面" width="800" height="450" loading="lazy" data-source="client" data-subject="MemoryCube 3D AI Frame">
-        </figure>
-        <div class="tool-row" aria-label="常用平台">
-          <span class="ic-chip"><img class="ic" src="assets/icons/kickstarter-icon.svg" alt="" width="21" height="24" loading="lazy">Kickstarter</span>
-          <span class="ic-chip"><img class="ic ic-land" src="assets/icons/meta-icon.svg" alt="" width="24" height="16" loading="lazy">Meta</span>
-          <span class="ic-chip"><img class="ic" src="assets/icons/google-ads.svg" alt="" width="24" height="22" loading="lazy">Google Ads</span>
-          <span class="ic-chip"><img class="ic" src="assets/icons/shopify.svg" alt="" width="21" height="24" loading="lazy">Shopify</span>
+          <div class="stage-strip" data-stage-strip aria-label="切换明星硬件项目"></div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 3. Cases (2 screens via .g2: 2 large tiles on row 1; 3 tiles + 4 ruled index rows on row 2) -->
-  <section class="section g2" id="work" aria-labelledby="work-h">
-    <div class="wrap">
-      <div class="group">
-        <div class="section-head section-head--split">
+    <!-- 核心服务 -->
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="sec-head-split">
+          <h2 class="sec-title">两项核心服务</h2>
+          <p class="sec-desc">
+            全案运营与广告投放均可单独委托。不做机构式流水线分工，前期与你定策略和预算的人，就是上线后每天进后台盯转化与调优的人。
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-col">
+            <div class="service-top">
+              <h3 class="service-title"><span class="service-num tnum">01</span>全案众筹运营</h3>
+              <span class="service-platforms">Kickstarter · Indiegogo</span>
+            </div>
+            <p class="service-summary">
+              覆盖产品上线前的策略定位、内容结构、预热蓄水，到上线期间的流量配合与结案交付。
+            </p>
+            <ul class="service-list">
+              <li>
+                <strong>定位与定价</strong>
+                <span>同类项目竞品复盘、核心卖点排序、早鸟档位与组合定价设计。</span>
+              </li>
+              <li>
+                <strong>页面与预热页</strong>
+                <span>众筹详情页文案与视觉脚本把关，搭建独立预热落地页收集高意向名单。</span>
+              </li>
+              <li>
+                <strong>外联与预热节奏</strong>
+                <span>协助推进垂直红人开箱测评、媒体稿件配合、邮件序列与社媒预热推进。</span>
+              </li>
+              <li>
+                <strong>上线与结案交付</strong>
+                <span>平台提交审核、上线期 Update 与留言维护、结案 Survey 与数据归档。</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="service-col">
+            <div class="service-top">
+              <h3 class="service-title"><span class="service-num tnum">02</span>海外广告投放</h3>
+              <span class="service-platforms">Meta · Google</span>
+            </div>
+            <p class="service-summary">
+              适用于全案配套投流，或已有页面与素材基础的项目单项委托，追求清晰可验证的转化归因。
+            </p>
+            <ul class="service-list">
+              <li>
+                <strong>账户与归因搭建</strong>
+                <span>梳理广告账户结构，配置 Pixel、转化事件与 Kickstarter 自定义来源链接。</span>
+              </li>
+              <li>
+                <strong>受众与素材测试</strong>
+                <span>围绕硬件使用场景划分兴趣与相似受众，持续推进图文与短视频素材方向迭代。</span>
+              </li>
+              <li>
+                <strong>预热与上线扩量</strong>
+                <span>预热期控成本验证意向名单，上线后每日盯盘调优出价、频次与预算。</span>
+              </li>
+              <li>
+                <strong>透明账户归属</strong>
+                <span>广告费直接充入你自己的账户，账户权限、素材数据与后台归因全程向你开放。</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="platform-strip">
+          <span class="platform-strip-label">主要覆盖平台与投放渠道</span>
+          <div class="platform-logos">
+            <span class="platform-item"><img src="assets/icons/kickstarter-icon.svg" alt="" width="17" height="17" />Kickstarter</span>
+            <span class="platform-item"><img src="assets/icons/meta-icon.svg" alt="" width="17" height="17" />Meta Ads</span>
+            <span class="platform-item"><img src="assets/icons/google-ads.svg" alt="" width="17" height="17" />Google Ads</span>
+            <span class="platform-item"><img src="assets/icons/shopify.svg" alt="" width="17" height="17" />独立预热站</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 众筹案例画廊（12 个项目全部完整 16:9 展示） -->
+    <section class="section" id="cases">
+      <div class="wrap">
+        <div class="sec-head">
           <div>
-            <h2 id="work-h">众筹案例。<span class="muted">共收录 12 个项目。</span></h2>
+            <h2 class="sec-title">众筹项目案例</h2>
+            <p class="sec-desc" style="margin-top:10px;max-width:none;">
+              共收录 12 个消费电子与硬件项目，点击任意画面可放大查看众筹原页完整截图。
+            </p>
           </div>
-          <a class="link" href="campaigns.html">查看全部 12 个案例</a>
+          <a class="btn-ghost" href="campaigns.html">进入完整案例库与排序 →</a>
         </div>
-        <div class="grid">
-          <a class="tile tile--wide span-6" href="campaigns.html#nartick-ai-calendar">
-            <div class="tile__media"><img src="assets/images/cases/thumbs/nartick-ai-calendar.jpg" srcset="assets/images/cases/thumbs/nartick-ai-calendar-400.jpg 400w, assets/images/cases/thumbs/nartick-ai-calendar.jpg 800w" sizes="(max-width: 639px) 342px, 628px" alt="NarTick AI Calendar 桌面墨水屏日历众筹封面" width="800" height="450" loading="lazy" data-source="client" data-subject="NarTick AI Calendar"></div>
-            <div class="tile__head"><h3>NarTick AI 日历屏</h3><span class="tile__price">HK$402,959</span></div>
-            <p class="tile__facts">Indiegogo · 281 位支持者</p>
-          </a>
-          <a class="tile tile--wide span-6" href="campaigns.html#soundbud-openanc">
-            <div class="tile__media"><img src="assets/images/cases/thumbs/soundbud-openanc.jpg" srcset="assets/images/cases/thumbs/soundbud-openanc-400.jpg 400w, assets/images/cases/thumbs/soundbud-openanc.jpg 800w" sizes="(max-width: 639px) 342px, 628px" alt="Soundbud OpenAnc 开放式降噪耳机众筹封面" width="800" height="450" loading="lazy" data-source="client" data-subject="Soundbud OpenAnc"></div>
-            <div class="tile__head"><h3>Soundbud OpenAnc 耳机</h3><span class="tile__price">HK$377,283</span></div>
-            <p class="tile__facts">Kickstarter · 439 位支持者</p>
-          </a>
+
+        <div class="filter-bar">
+          <div class="filter-tabs" role="tablist" aria-label="按平台筛选案例">
+            <button type="button" class="filter-tab is-active" data-home-filter="all">全部项目 (12)</button>
+            <button type="button" class="filter-tab" data-home-filter="Kickstarter">Kickstarter (10)</button>
+            <button type="button" class="filter-tab" data-home-filter="Indiegogo">Indiegogo (2)</button>
+          </div>
+          <span class="stage-sub">按等值筹款额降序排列</span>
+        </div>
+
+        <div class="case-grid" data-home-cases></div>
+      </div>
+    </section>
+
+    <!-- Kickstarter Backer Source 后台来源归因 -->
+    <section class="section" id="proof">
+      <div class="wrap">
+        <div class="sec-head-split">
+          <h2 class="sec-title">后台来源记录</h2>
+          <p class="sec-desc">
+            以下 10 组 Kickstarter Backer Source 后台真实截图，记录了自定义归因链接 <strong style="color:var(--ink);font-weight:600;">SeafarAI</strong> 带来的直接支持笔数与筹款占比（其余渠道已按隐私要求打码）。
+          </p>
+        </div>
+
+        <div class="proof-summary">
+          <div class="proof-stat">
+            <span class="proof-stat-val tnum">10 组</span>
+            <span class="proof-stat-label">Kickstarter 后台截图</span>
+          </div>
+          <div class="proof-stat">
+            <span class="proof-stat-val tnum">37%</span>
+            <span class="proof-stat-label">单项目最高筹款占比</span>
+          </div>
+          <div class="proof-stat">
+            <span class="proof-stat-val tnum">495 笔</span>
+            <span class="proof-stat-label">记录合计直接归因支持（单组最高 107 笔）</span>
+          </div>
+        </div>
+
+        <div class="proof-frame" data-proof-viewer>
+          <div class="proof-list" data-proof-list aria-label="切换 10 组后台归因记录"></div>
+
+          <div class="proof-viewer">
+            <button type="button" class="proof-sheet-btn" data-proof-open aria-label="点击放大查看 Kickstarter Backer Source 原图">
+              <img
+                data-proof-img
+                src="assets/images/data/backer-source-03-54-37pct.png"
+                alt="Kickstarter Backer Source 记录 01：54 笔支持，占比 37%"
+                width="575"
+                height="421"
+                decoding="async"
+              />
+            </button>
+
+            <div class="proof-viewer-bar">
+              <p class="proof-caption tnum" data-proof-caption>记录 01 · 自定义来源 SeafarAI 直接带来 54 笔支持，占项目总筹款额 37%。</p>
+              <div class="proof-controls">
+                <button type="button" class="icon-btn" data-proof-prev aria-label="上一组">上一组</button>
+                <button type="button" class="icon-btn" data-proof-next aria-label="下一组">下一组</button>
+                <button type="button" class="icon-btn" data-proof-zoom>放大原图 ↗</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="work-group-2">
-        <div class="grid">
-          <a class="tile tile--wide span-4" href="campaigns.html#infinix-ai-buds">
-            <div class="tile__media"><img src="assets/images/cases/thumbs/infinix-ai-buds.jpg" srcset="assets/images/cases/thumbs/infinix-ai-buds-400.jpg 400w, assets/images/cases/thumbs/infinix-ai-buds.jpg 800w" sizes="(max-width: 639px) 165px, 410px" alt="Infinix AI Buds 翻译耳机众筹封面" width="800" height="450" loading="lazy" data-source="client" data-subject="Infinix AI Buds"></div>
-            <div class="tile__head"><h3>Infinix AI 耳机</h3><span class="tile__price">HK$210,717</span></div>
-            <p class="tile__facts">Indiegogo · 277 位支持者</p>
-          </a>
-          <a class="tile tile--wide span-4" href="campaigns.html#kanaan-k1-pro">
-            <div class="tile__media"><img src="assets/images/cases/thumbs/kanaan-k1-pro.jpg" srcset="assets/images/cases/thumbs/kanaan-k1-pro-400.jpg 400w, assets/images/cases/thumbs/kanaan-k1-pro.jpg 800w" sizes="(max-width: 639px) 165px, 410px" alt="KANAAN-K1 Pro 智能眼镜众筹封面" width="800" height="450" loading="lazy" data-source="client" data-subject="KANAAN-K1 Pro"></div>
-            <div class="tile__head"><h3>KANAAN-K1 Pro 眼镜</h3><span class="tile__price">HK$193,894</span></div>
-            <p class="tile__facts">Kickstarter · 148 位支持者</p>
-          </a>
-          <a class="tile tile--wide span-4" href="campaigns.html#cabletime-hub-stand">
-            <div class="tile__media"><img src="assets/images/cases/thumbs/cabletime-hub-stand.jpg" srcset="assets/images/cases/thumbs/cabletime-hub-stand-400.jpg 400w, assets/images/cases/thumbs/cabletime-hub-stand.jpg 800w" sizes="(max-width: 639px) 342px, 410px" alt="Cabletime 折叠扩展支架众筹封面" width="800" height="450" loading="lazy" data-source="client" data-subject="Cabletime"></div>
-            <div class="tile__head"><h3>Cabletime 扩展支架</h3><span class="tile__price">HK$185,952</span></div>
-            <p class="tile__facts">Kickstarter · 308 位支持者</p>
-          </a>
+    <!-- 合作流程 -->
+    <section class="section" id="process">
+      <div class="wrap split-section">
+        <div class="split-sticky">
+          <h2 class="sec-title">合作怎么推进</h2>
+          <p class="sec-desc">
+            同一档期严格控制同时承接的项目数量，确保每一步策略与账户操作都由本人推进。产品拍摄、3D 渲染与海外仓等配套环节可按需协助对接外部合作方。
+          </p>
         </div>
 
-        <ul class="rows work-rows" aria-label="其余项目索引">
-          <li><a href="campaigns.html#wokyis-m5"><span class="rows__name">Wokyis M5 Mac mini 复古扩展坞 · Kickstarter · 1,669 位支持者</span><span class="rows__value">HK$2,056,411</span></a></li>
-          <li><a href="campaigns.html#lumineyes"><span class="rows__name">LuminEyes 双光热敷护眼仪 · Kickstarter · 588 位支持者</span><span class="rows__value">HK$1,658,915</span></a></li>
-          <li><a href="campaigns.html#memorycube-3d-ai-frame"><span class="rows__name">MemoryCube 3D AI 相框 · Kickstarter · 190 位支持者</span><span class="rows__value">HK$463,316</span></a></li>
-          <li><a href="campaigns.html#mifa-yukon"><span class="rows__name">MIFA YUKON 户外对讲音箱 · Kickstarter · 149 位支持者</span><span class="rows__value">HK$134,814</span></a></li>
-          <li><a href="campaigns.html#beango-cube-x-pro"><span class="rows__name">BeanGo Cube X Pro 咖啡烘焙机 · Kickstarter · 9 位支持者</span><span class="rows__value">$16,900</span></a></li>
-        </ul>
-      </div>
-    </div>
-  </section>
+        <div class="process-list">
+          <div class="process-row">
+            <div class="process-step-meta">
+              <span class="process-num tnum">01</span>
+              <span class="process-time">启动前评估</span>
+            </div>
+            <div class="process-body">
+              <h3>项目诊断与可行性判断</h3>
+              <p>先看产品样机完成度、目标定价、海外同类项目筹款表现与预算区间，明确适合全案运营还是单项广告投放，不盲目劝你上马。</p>
+            </div>
+          </div>
 
-  <!-- 4. Proof — dealt dark-band (.ground-inverse) with native peek-list (1 screen) -->
-  <!-- Meta/Google ad performance screenshots slot: add a section once client supplies screenshots -->
-  <section class="section ground-inverse" id="proof" aria-labelledby="proof-h">
+          <div class="process-row">
+            <div class="process-step-meta">
+              <span class="process-num tnum">02</span>
+              <span class="process-time">上线前 6–10 周</span>
+            </div>
+            <div class="process-body">
+              <h3>页面策划与预热蓄水</h3>
+              <p>完成卖点梳理、价格梯队、众筹详情页与预热落地页搭建，启动小预算测试广告验证受众与素材，同步推进红人测评和种子名单积累。</p>
+            </div>
+          </div>
+
+          <div class="process-row">
+            <div class="process-step-meta">
+              <span class="process-num tnum">03</span>
+              <span class="process-time">上线期 30–45 天</span>
+            </div>
+            <div class="process-body">
+              <h3>上线爆发与每日投流调优</h3>
+              <p>抓好前 48 小时爆发节奏，每日盯盘广告消耗、转化成本、客单价与 Kickstarter 后台来源归因，及时迭代素材并维护 Update 与支持者留言。</p>
+            </div>
+          </div>
+
+          <div class="process-row">
+            <div class="process-step-meta">
+              <span class="process-num tnum">04</span>
+              <span class="process-time">结束后 2–4 周</span>
+            </div>
+            <div class="process-body">
+              <h3>结案复盘与资产交接</h3>
+              <p>协助衔接 Survey 问卷收集与补款节奏，完整交付广告账户结构、转化素材与复盘数据，方便后续转独立站或二次发售继续复用。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 常见问题 -->
+    <section class="section" id="faq">
+      <div class="wrap split-section">
+        <div class="split-sticky">
+          <h2 class="sec-title">常见问题</h2>
+          <p class="sec-desc">
+            先看清楚合作边界、时间周期与费用安排，沟通会更高效。
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span>现在只有工业设计图，还没有功能样机，适合启动吗？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              可以先做前期评估、竞品定价分析与时间倒推；但正式启动预热与众筹页面制作，建议等到已有可实拍的功能样机，避免因拍摄延期或功能变更拉高广告空耗。
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>一般需要提前多久开始准备？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              全案运营建议提前 6 到 10 周启动，给素材拍摄、页面打磨、红人寄样和预热名单积累留足窗口；如果已有成熟页面和视频素材，只做单项广告投放，通常提前 2 到 3 周介入测试即可。
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>可以只委托海外广告投放，不做全案吗？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              可以。开投前我会先替你过一遍落地页转化结构、档位定价与现有素材，指出影响转化率的明显短板，再做小预算测试与后续放量。
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>收费方式和广告账户归属怎么安排？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              通常按合作周期采用固定服务费，或基础服务费加净筹款分成，具体按项目复杂度和工作边界商定。所有广告预算均直接充入客户自己的账户，账户权限与数据全程透明开放。
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>能保底最终筹款金额或承诺固定 ROAS 吗？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              不做虚假保底承诺。最终筹款结果取决于产品本身竞争力、定价、素材质量、预热表现与平台大盘；我会在评估阶段如实说明风险区间，并在执行期按数据节奏持续优化。
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 底部项目入口 -->
+    <section class="closing-band" id="contact">
+      <div class="wrap closing-inner">
+        <div class="closing-copy">
+          <h2>有硬件或消费科技产品准备出海众筹？</h2>
+          <p>附上产品简介、样机进度、计划上线时间与预算范围，我会逐一查看后直接回复评估建议。</p>
+        </div>
+        <div class="closing-actions">
+          <a class="btn btn-primary" href="inquiry.html">提交项目信息 →</a>
+          <a class="btn btn-outline" href="campaigns.html">浏览全部 12 个案例</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="proof-h">后台来源记录。<span class="muted">合计 495 笔支持。</span></h2>
-        <p>以下 10 组 Kickstarter Backer Source 截图记录自定义链接 SeafarAI 的支持笔数与筹款占比，单组最高占比 37%、最高 107 笔；其余渠道按隐私打码。</p>
-      </div>
-      <div class="grid grid--top fill" data-peek>
-        <ul class="rows span-5">
-          <li data-peek-to="bs-1" tabindex="0"><span class="rows__name">SeafarAI 记录 01</span><span class="rows__value">54 笔 · 37%</span></li>
-          <li data-peek-to="bs-2" tabindex="0"><span class="rows__name">SeafarAI 记录 02</span><span class="rows__value">23 笔 · 34%</span></li>
-          <li data-peek-to="bs-3" tabindex="0"><span class="rows__name">SeafarAI 记录 03</span><span class="rows__value">52 笔 · 28%</span></li>
-          <li data-peek-to="bs-4" tabindex="0"><span class="rows__name">SeafarAI 记录 04</span><span class="rows__value">28 笔 · 26%</span></li>
-          <li data-peek-to="bs-5" tabindex="0"><span class="rows__name">SeafarAI 记录 05</span><span class="rows__value">2 笔 · 23%</span></li>
-          <li data-peek-to="bs-6" tabindex="0"><span class="rows__name">SeafarAI 记录 06</span><span class="rows__value">61 笔 · 20%</span></li>
-          <li data-peek-to="bs-7" tabindex="0"><span class="rows__name">SeafarAI 记录 07</span><span class="rows__value">84 笔 · 19%</span></li>
-          <li data-peek-to="bs-8" tabindex="0"><span class="rows__name">SeafarAI 记录 08</span><span class="rows__value">70 笔 · 12%</span></li>
-          <li data-peek-to="bs-9" tabindex="0"><span class="rows__name">SeafarAI 记录 09</span><span class="rows__value">14 笔 · 9%</span></li>
-          <li data-peek-to="bs-10" tabindex="0"><span class="rows__name">SeafarAI 记录 10</span><span class="rows__value">107 笔 · 6%</span></li>
-        </ul>
-        <div class="frame frame--photo frame--fill proof-frame span-6 start-7">
-          <img class="frame__img" data-peek-for="bs-1" src="assets/images/data/backer-source-03-54-37pct.png" alt="Kickstarter Backer Source 截图：SeafarAI 54 笔支持，占筹款额 37%" width="575" height="421" loading="lazy" data-source="client" data-subject="Kickstarter Backer Source 37%">
-          <img class="frame__img" data-peek-for="bs-2" src="assets/images/data/backer-source-08-23-34pct.png" alt="Kickstarter Backer Source 截图：SeafarAI 23 笔支持，占筹款额 34%" width="575" height="391" loading="lazy" hidden>
-          <img class="frame__img" data-peek-for="bs-3" src="assets/images/data/backer-source-05-52-28pct.png" alt="Kickstarter Backer Source 截图：SeafarAI 52 笔支持，占筹款额 28%" width="593" height="430" loading="lazy" hidden>
-          <img class="frame__img" data-peek-for="bs-4" src="assets/images/data/backer-source-10-28-26pct.png" alt="Kickstarter Backer Source 截图：SeafarAI 28 笔支持，占筹款额 26%" width="591" height="382" loading="lazy" hidden>
-          <img class="frame__img" data-peek-for="bs-5" src="assets/images/data/backer-source-04-2-23pct.png" alt="Kickstarter Backer Source 截图：SeafarAI 2 笔支持，占筹款额 23%" width="583" height="367" loading="lazy" hidden>
-          <img class="frame__img" data-peek-for="bs-6" src="assets/images/data/backer-source-07-61-20pct.png" alt="Kickstarter Backer Source 截图：SeafarAI 61 笔支持，占筹款额 20%" width="577" height="408" loading="lazy" hidden>
-          <img class="frame__img" data-peek-for="bs-7" src="assets/images/data/backer-source-01-84-19pct.png" alt="Kickstarter Backer Source 截图：SeafarAI 84 笔支持，占筹款额 19%" width="568" height="418" loading="lazy" hidden>
-          <img class="frame__img" data-peek-for="bs-8" src="assets/images/data/backer-source-06-70-12pct.png" alt="Kickstarter Backer Source 截图：SeafarAI 70 笔支持，占筹款额 12%" width="576" height="422" loading="lazy" hidden>
-          <img class="frame__img" data-peek-for="bs-9" src="assets/images/data/backer-source-09-14-9pct.png" alt="Kickstarter Backer Source 截图：SeafarAI 14 笔支持，占筹款额 9%" width="584" height="423" loading="lazy" hidden>
-          <img class="frame__img" data-peek-for="bs-10" src="assets/images/data/backer-source-02-107-6pct.png" alt="Kickstarter Backer Source 截图：SeafarAI 107 笔支持，占筹款额 6%" width="583" height="419" loading="lazy" hidden>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Process (1 screen) -->
-  <section class="section" id="process" aria-labelledby="process-h">
-    <div class="wrap grid grid--top">
-      <div class="span-6">
-        <div class="section-head">
-          <h2 id="process-h">合作步骤</h2>
-          <p>同一周期控制接单数量，拍摄、剪辑与海外仓可协助对接外部配合方。</p>
-        </div>
-        <ul class="rows">
-          <li>
-            <span class="rows__name">项目评估</span>
-            <span class="rows__value">阶段一</span>
-            <p>核对样机、定价与同类项目，决定走全案或单项投放。</p>
-          </li>
-          <li>
-            <span class="rows__name">筹备与预热</span>
-            <span class="rows__value">上线前 6–10 周</span>
-            <p>完成页面架构与档位设计，跑预热页并积累邮件名单。</p>
-          </li>
-          <li>
-            <span class="rows__name">上线与放量</span>
-            <span class="rows__value">上线期</span>
-            <p>每日巡检广告消耗、转化成本与来源归因，维护 Update。</p>
-          </li>
-          <li>
-            <span class="rows__name">结案交接</span>
-            <span class="rows__value">结束后</span>
-            <p>衔接 Survey 问卷与发货沟通，交付素材与受众数据。</p>
-          </li>
-        </ul>
-      </div>
-      <div class="dual-media span-6 start-7">
-        <a class="m-zoom frame frame--photo" href="campaigns.html#mifa-yukon" aria-label="查看 MIFA YUKON 户外对讲音箱项目，HK$134,814">
-          <img class="frame__img" src="assets/images/cases/thumbs/mifa-yukon.jpg" srcset="assets/images/cases/thumbs/mifa-yukon-400.jpg 400w, assets/images/cases/thumbs/mifa-yukon.jpg 800w" sizes="(max-width: 639px) 342px, 628px" alt="MIFA YUKON 户外对讲音箱众筹封面" width="800" height="450" loading="lazy" data-source="client" data-subject="MIFA YUKON">
+      <div class="footer-top">
+        <a class="brand" href="#top">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M15.2 4.5L5.8 25.5H15.2V4.5Z" fill="#111317"/>
+            <path d="M17.4 9.5V20.2L22.5 15.2L17.4 9.5Z" fill="#111317"/>
+            <path d="M23.5 16.3L15.8 25.5H20.6L26.2 19.2L23.5 16.3Z" fill="#C84724"/>
+            <path d="M17.4 9.5L22.5 15.2L24.7 13L17.4 9.5Z" fill="#C84724"/>
+          </svg>
+          <span>SeafarAI</span>
         </a>
-        <a class="m-zoom frame frame--photo" href="campaigns.html#tsinglong-coffee-maker" aria-label="查看 Tsinglong 单杯咖啡机项目，HK$59,945">
-          <img class="frame__img" src="assets/images/cases/thumbs/tsinglong-coffee-maker.jpg" srcset="assets/images/cases/thumbs/tsinglong-coffee-maker-400.jpg 400w, assets/images/cases/thumbs/tsinglong-coffee-maker.jpg 800w" sizes="(max-width: 639px) 342px, 628px" alt="Tsinglong 单杯咖啡机众筹封面" width="800" height="450" loading="lazy" data-source="client" data-subject="Tsinglong">
-        </a>
-      </div>
-    </div>
-  </section>
 
-  <!-- 6. FAQ — every answer open in full, paired with 2 unique project covers (1 screen) -->
-  <section class="section" id="faq" aria-labelledby="faq-h">
-    <div class="wrap grid grid--top">
-      <div class="span-6">
-        <div class="section-head">
-          <h2 id="faq-h">常见问题</h2>
-        </div>
-        <div class="faq">
-          <div class="faq__item">
-            <h3>还没有功能样机，适合启动吗？</h3>
-            <p>可以先聊准备清单与时间表；正式启动全案建议等到接近可拍摄的功能样机阶段。</p>
-          </div>
-          <div class="faq__item">
-            <h3>需要提前多久准备？</h3>
-            <p>全案建议提前 6 到 10 周启动；已有页面与素材的单项投流，提前 2 到 3 周接入测试即可。</p>
-          </div>
-          <div class="faq__item">
-            <h3>可以只委托广告投放吗？</h3>
-            <p>可以。开投前我会先检查现有页面结构、档位定价与素材，指出明显问题后再放测试预算。</p>
-          </div>
-          <div class="faq__item">
-            <h3>收费方式和广告账户怎么安排？</h3>
-            <p>按范围与周期采用固定服务费，或基础费加净筹款分成。广告费充入你自己的账户，权限全程开放。</p>
-          </div>
-          <div class="faq__item">
-            <h3>能保证最终筹款金额或 ROAS 吗？</h3>
-            <p>不能。筹款结果取决于产品、定价、素材、预算与平台周期；我会提前说明风险并按数据调整。</p>
-          </div>
+        <div class="footer-links">
+          <a href="#services">核心服务</a>
+          <a href="#cases">众筹案例</a>
+          <a href="#proof">后台归因</a>
+          <a href="#process">合作流程</a>
+          <a href="campaigns.html">更多案例</a>
+          <a href="inquiry.html">提交项目</a>
         </div>
       </div>
-      <div class="dual-media span-6 start-7">
-        <a class="m-zoom frame frame--photo" href="campaigns.html#bottle-bottle" aria-label="查看 BOTTLE BOTTLE 主动泵运动水壶项目，HK$75,856">
-          <img class="frame__img" src="assets/images/cases/thumbs/bottle-bottle.jpg" srcset="assets/images/cases/thumbs/bottle-bottle-400.jpg 400w, assets/images/cases/thumbs/bottle-bottle.jpg 800w" sizes="(max-width: 639px) 342px, 628px" alt="BOTTLE BOTTLE 主动泵运动水壶众筹封面" width="800" height="450" loading="lazy" data-source="client" data-subject="BOTTLE BOTTLE">
-        </a>
-        <a class="m-zoom frame frame--photo" href="campaigns.html#beango-cube-x-pro" aria-label="查看 BeanGo Cube X Pro 咖啡烘焙机项目，$16,900">
-          <img class="frame__img" src="assets/images/cases/thumbs/beango-cube-x-pro.jpg" srcset="assets/images/cases/thumbs/beango-cube-x-pro-400.jpg 400w, assets/images/cases/thumbs/beango-cube-x-pro.jpg 800w" sizes="(max-width: 639px) 342px, 628px" alt="BeanGo Cube X Pro 咖啡烘焙机众筹封面" width="800" height="450" loading="lazy" data-source="client" data-subject="BeanGo Cube X Pro">
-        </a>
-      </div>
-    </div>
-  </section>
-</main>
 
-<!-- 7. Closing + Footer (1 screen, dealt close-type + footer-columns) -->
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">提交项目</h2>
-        <p>附上产品简介、样机情况、计划上线时间与预算范围，我会在查看资料后回复。</p>
-      </div>
-      <a class="btn btn--primary btn--xl" href="inquiry.html">提交项目<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-6 stack-4">
-          <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>SeafarAI</a>
-          <p class="footer__lede">个人海外众筹代操与广告投放。</p>
-        </div>
-        <div class="span-3 start-7 footer__col">
-          <h3>页面</h3>
-          <ul>
-            <li><a href="#services">服务</a></li>
-            <li><a href="campaigns.html">更多案例</a></li>
-            <li><a href="#proof">来源记录</a></li>
-            <li><a href="#faq">常见问题</a></li>
-          </ul>
-        </div>
-        <div class="span-3 footer__col">
-          <h3>联系</h3>
-          <ul>
-            <li><a href="inquiry.html">提交项目</a></li>
-            <li><a href="mailto:hello@seafarai.example">发送邮件</a></li>
-            <!-- WeChat ID & QR slot: add once supplied by client -->
-          </ul>
-        </div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 SeafarAI</span>
-        <div class="socials"></div>
-        <span>产品名称及平台图标归各自所有者所有。</span>
+      <div class="footer-bottom">
+        <span>© 2026 SeafarAI · 个人海外众筹运营与广告投放代操</span>
+        <span>页面展示的产品名称与平台图标归各自权利方所有</span>
       </div>
     </div>
-  </div>
-</footer>
+  </footer>
 
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
+  <script src="assets/js/cases-data.js"></script>
+  <script src="assets/js/site.js"></script>
 </body>
 </html>
