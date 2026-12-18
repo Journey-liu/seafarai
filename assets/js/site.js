@@ -352,84 +352,44 @@
   }
 
   /* ========================================================================
-     5. Kickstarter Backer Source Archival Viewer
+     5. Kickstarter Backer Source Thumbnail Gallery (Click-to-Zoom)
      ======================================================================== */
-  const proofRoot = document.querySelector("[data-proof-viewer]");
-  if (proofRoot && backerSources.length) {
-    const listEl = proofRoot.querySelector("[data-proof-list]");
-    const imgEl = proofRoot.querySelector("[data-proof-img]");
-    const captionEl = proofRoot.querySelector("[data-proof-caption]");
-    const openBtn = proofRoot.querySelector("[data-proof-open]");
-    const prevBtn = proofRoot.querySelector("[data-proof-prev]");
-    const nextBtn = proofRoot.querySelector("[data-proof-next]");
-    const zoomBtn = proofRoot.querySelector("[data-proof-zoom]");
-    const maxPct = Math.max(...backerSources.map((b) => b.percent), 37);
+  const proofGrid = document.querySelector("[data-proof-grid]");
+  if (proofGrid && backerSources.length) {
+    proofGrid.innerHTML = backerSources
+      .map((item, idx) => {
+        return [
+          '<article class="proof-card">',
+          '  <button type="button" class="proof-thumb-btn" data-proof-open="' + idx + '" aria-label="放大查看 Kickstarter Backer Source ' + escapeHtml(item.label) + '">',
+          '    <img src="' + escapeHtml(item.image) + '" alt="Kickstarter Backer Source ' + escapeHtml(item.label) + "：" + item.pledges + " 笔，占比 " + item.percent + '%" width="580" height="415" decoding="async" />',
+          '    <span class="case-media-badge">放大查看 ↗</span>',
+          "  </button>",
+          '  <div class="proof-card-meta">',
+          '    <span class="proof-card-title">' + escapeHtml(item.label) + "</span>",
+          '    <span class="proof-card-stat tnum">' + item.pledges + " 笔 · " + item.percent + "%</span>",
+          "  </div>",
+          "</article>"
+        ].join("");
+      })
+      .join("");
 
-    let activeIdx = 0;
-
-    function selectProof(idx) {
-      activeIdx = (idx + backerSources.length) % backerSources.length;
-      const item = backerSources[activeIdx];
-      if (!item) return;
-      if (imgEl) {
-        imgEl.src = item.image;
-        imgEl.alt = "Kickstarter Backer Source " + item.label + "：" + item.pledges + " 笔支持，占比 " + item.percent + "%";
-      }
-      if (captionEl) {
-        captionEl.textContent = item.label + " · " + item.note;
-      }
-      if (listEl) {
-        listEl.querySelectorAll(".proof-item").forEach((btn, i) => {
-          const active = i === activeIdx;
-          btn.classList.toggle("is-active", active);
-          btn.setAttribute("aria-pressed", String(active));
-        });
-      }
-    }
-
-    if (listEl) {
-      listEl.innerHTML = backerSources
-        .map((item, i) => {
-          const pctWidth = Math.max(8, Math.round((item.percent / maxPct) * 100));
-          return [
-            '<button type="button" class="proof-item' + (i === 0 ? " is-active" : "") + '" data-proof-idx="' + i + '" aria-pressed="' + (i === 0 ? "true" : "false") + '">',
-            '  <span class="proof-item-label">' + escapeHtml(item.label) + "</span>",
-            '  <span class="proof-bar-track"><span class="proof-bar-fill" style="width:' + pctWidth + '%"></span></span>',
-            '  <span class="proof-item-pledges tnum">' + item.pledges + " 笔</span>",
-            '  <span class="proof-item-pct tnum">' + item.percent + "%</span>",
-            "</button>"
-          ].join("");
-        })
-        .join("");
-
-      listEl.addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-proof-idx]");
-        if (!btn) return;
-        selectProof(Number(btn.getAttribute("data-proof-idx")));
-      });
-    }
-
-    function openProofLightbox() {
+    proofGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-proof-open]");
+      if (!btn) return;
+      const idx = Number(btn.getAttribute("data-proof-open"));
       openLightbox(
         backerSources.map((item) => ({
           title: "Kickstarter Backer Source · " + item.label,
           meta: "自定义来源 SeafarAI · " + item.pledges + " 笔支持 · 占项目总筹款 " + item.percent + "%",
           src: item.image
         })),
-        activeIdx
+        idx
       );
-    }
-
-    if (openBtn) openBtn.addEventListener("click", openProofLightbox);
-    if (zoomBtn) zoomBtn.addEventListener("click", openProofLightbox);
-    if (prevBtn) prevBtn.addEventListener("click", () => selectProof(activeIdx - 1));
-    if (nextBtn) nextBtn.addEventListener("click", () => selectProof(activeIdx + 1));
-
-    selectProof(0);
+    });
   }
 
   /* ========================================================================
-     6. Inquiry Form — Clean Brief Generator (Zero Insecure mailto Action)
+     6. Inquiry Form — Clean Brief Generator
      ======================================================================== */
   const inquiryForm = document.querySelector("[data-inquiry-form]");
   if (inquiryForm) {
