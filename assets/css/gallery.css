@@ -571,44 +571,30 @@ button {
 
 .service-chip {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 15px 16px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 18px;
   border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--line);
 }
 
-.service-chip-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
 .service-chip strong {
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 700;
   color: #000000;
 }
 
 .service-chip small {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.02em;
   color: var(--ink-3);
-}
-
-.service-chip p {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.62;
-  color: var(--ink-2);
 }
 
 .service-text-box.is-dark .service-chip {
   background: #151515;
-  border-color: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.12);
 }
 
 .service-text-box.is-dark .service-chip strong {
@@ -617,10 +603,6 @@ button {
 
 .service-text-box.is-dark .service-chip small {
   color: var(--yellow);
-}
-
-.service-text-box.is-dark .service-chip p {
-  color: #b5b5b5;
 }
 
 .service-box-foot {
