@@ -1,5 +1,5 @@
 /**
- * SeafarAI — Minimal Gallery Interactive Controller
+ * SeafarAI — Interactive Controller
  */
 (function () {
   "use strict";
@@ -39,7 +39,7 @@
   }
 
   /* ========================================================================
-     2. Shared Museum Lightbox
+     2. Shared Lightbox
      ======================================================================== */
   let lbItems = [];
   let lbIndex = 0;
@@ -135,94 +135,45 @@
   }
 
   /* ========================================================================
-     3. Hero Flagship 16:9 Interactive Stage
+     3. Hero 9-Project Multi-KV Collage Wall
      ======================================================================== */
-  const heroStage = document.querySelector("[data-hero-stage]");
-  if (heroStage && cases.length) {
-    const featured = cases.filter((c) => c.featured);
-    const stageList = featured.length ? featured : cases.slice(0, 5);
-    let current = 0;
+  const kvWall = document.querySelector("[data-kv-wall]");
+  if (kvWall && cases.length) {
+    const wallCases = cases.slice(0, 9);
+    kvWall.innerHTML = wallCases
+      .map((c, idx) => {
+        const small = c.thumbSmall || c.thumb;
+        const srcset = small !== c.thumb ? small + " 400w, " + c.thumb + " 800w" : c.thumb + " 800w";
+        return [
+          '<button type="button" class="kv-tile" data-kv-open="' + idx + '" aria-label="查看 ' + escapeHtml(c.shortTitle) + ' 原页截图">',
+          '  <img src="' + escapeHtml(c.thumb) + '" srcset="' + escapeHtml(srcset) + '" sizes="(max-width: 640px) 45vw, 280px" alt="' + escapeHtml(c.title) + '" width="800" height="450" />',
+          '  <span class="kv-tile-cap">',
+          '    <span class="kv-tile-name">' + escapeHtml(c.shortTitle) + "</span>",
+          '    <span class="kv-tile-amt tnum">' + escapeHtml(c.amountDisplay) + "</span>",
+          "  </span>",
+          "</button>"
+        ].join("");
+      })
+      .join("");
 
-    const mainBtn = heroStage.querySelector("[data-stage-open]");
-    const mainImg = heroStage.querySelector("[data-stage-img]");
-    const nameEl = heroStage.querySelector("[data-stage-name]");
-    const subEl = heroStage.querySelector("[data-stage-sub]");
-    const amountEl = heroStage.querySelector("[data-stage-amount]");
-    const backersEl = heroStage.querySelector("[data-stage-backers]");
-    const stripEl = heroStage.querySelector("[data-stage-strip]");
-
-    function setStage(idx, animate) {
-      current = idx;
-      const c = stageList[current];
-      if (!c) return;
-      if (animate && mainImg) {
-        mainImg.classList.add("is-fading");
-        window.setTimeout(() => {
-          mainImg.src = c.thumb;
-          mainImg.alt = c.title;
-          mainImg.classList.remove("is-fading");
-        }, 120);
-      } else if (mainImg) {
-        mainImg.src = c.thumb;
-        mainImg.alt = c.title;
-      }
-      if (nameEl) nameEl.textContent = c.shortTitle;
-      if (subEl) subEl.textContent = c.platform + " · " + c.creator;
-      if (amountEl) amountEl.textContent = c.amountDisplay;
-      if (backersEl) backersEl.textContent = formatBackers(c.backers);
-
-      if (stripEl) {
-        stripEl.querySelectorAll(".strip-thumb").forEach((btn, i) => {
-          const active = i === current;
-          btn.classList.toggle("is-active", active);
-          btn.setAttribute("aria-pressed", String(active));
-        });
-      }
-    }
-
-    if (stripEl) {
-      stripEl.innerHTML = stageList
-        .map((c, i) => {
-          const small = c.thumbSmall || c.thumb;
-          return (
-            '<button type="button" class="strip-thumb' +
-            (i === 0 ? " is-active" : "") +
-            '" data-strip-index="' +
-            i +
-            '" aria-pressed="' +
-            (i === 0 ? "true" : "false") +
-            '" aria-label="预览 ' +
-            escapeHtml(c.shortTitle) +
-            '">' +
-            '<img src="' +
-            escapeHtml(small) +
-            '" alt="' +
-            escapeHtml(c.shortTitle) +
-            '" width="400" height="225" />' +
-            "</button>"
-          );
-        })
-        .join("");
-
-      stripEl.addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-strip-index]");
-        if (!btn) return;
-        const idx = Number(btn.getAttribute("data-strip-index"));
-        if (!Number.isNaN(idx) && idx !== current) setStage(idx, true);
-      });
-    }
-
-    if (mainBtn) {
-      mainBtn.addEventListener("click", () => {
-        openLightbox(stageList.map(caseToLightboxItem), current);
-      });
-    }
-
-    setStage(0, false);
+    kvWall.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-kv-open]");
+      if (!btn) return;
+      openLightbox(wallCases.map(caseToLightboxItem), Number(btn.getAttribute("data-kv-open")));
+    });
   }
 
+  // Clickable Service Showcase Images
+  document.querySelectorAll("[data-service-case]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-service-case");
+      const idx = cases.findIndex((c) => c.id === id);
+      if (idx >= 0) openLightbox(cases.map(caseToLightboxItem), idx);
+    });
+  });
+
   /* ========================================================================
-     4. Case Cards Renderer (Shared by Home & Campaigns Page)
+     4. Case Cards Renderer (Home & Campaigns Page)
      ======================================================================== */
   function renderCaseCards(container, list) {
     if (!list.length) {
@@ -242,13 +193,14 @@
           '    <span class="case-media-badge">查看原图 ↗</span>',
           "  </button>",
           '  <div class="case-meta">',
-          '    <div class="case-row-top">',
-          '      <h3 class="case-name">' + escapeHtml(c.shortTitle) + "</h3>",
-          '      <span class="case-amount tnum">' + escapeHtml(c.amountDisplay) + "</span>",
+          '    <div class="case-plat-row">',
+          '      <span>' + escapeHtml(c.platform + (c.category ? " · " + c.category : "")) + "</span>",
+          '      <span>' + escapeHtml(c.creator) + "</span>",
           "    </div>",
-          '    <div class="case-row-bottom">',
-          '      <span class="case-sub">' + escapeHtml(c.platform + " · " + c.creator + (c.category ? " · " + c.category : "")) + "</span>",
-          '      <span class="case-backers tnum">' + escapeHtml(formatBackers(c.backers)) + "</span>",
+          '    <h3 class="case-name">' + escapeHtml(c.shortTitle) + "</h3>",
+          '    <div class="case-nums-row tnum">',
+          '      <span class="case-amount">' + escapeHtml(c.amountDisplay) + "</span>",
+          '      <span class="case-backers">' + escapeHtml(formatBackers(c.backers)) + "</span>",
           "    </div>",
           "  </div>",
           "</article>"
@@ -259,12 +211,11 @@
     container.onclick = (e) => {
       const btn = e.target.closest("[data-case-open]");
       if (!btn) return;
-      const idx = Number(btn.getAttribute("data-case-open"));
-      openLightbox(list.map(caseToLightboxItem), idx);
+      openLightbox(list.map(caseToLightboxItem), Number(btn.getAttribute("data-case-open")));
     };
   }
 
-  // Home 12-case gallery + platform tabs
+  // Home 12-case gallery
   const homeGrid = document.querySelector("[data-home-cases]");
   if (homeGrid) {
     let activePlatform = "all";
@@ -352,22 +303,25 @@
   }
 
   /* ========================================================================
-     5. Kickstarter Backer Source Thumbnail Gallery (Click-to-Zoom)
+     5. Kickstarter Backer Source — 2 Large Cards Per Row
      ======================================================================== */
   const proofGrid = document.querySelector("[data-proof-grid]");
   if (proofGrid && backerSources.length) {
     proofGrid.innerHTML = backerSources
       .map((item, idx) => {
         return [
-          '<article class="proof-card">',
-          '  <button type="button" class="proof-thumb-btn" data-proof-open="' + idx + '" aria-label="放大查看 Kickstarter Backer Source ' + escapeHtml(item.label) + '">',
-          '    <img src="' + escapeHtml(item.image) + '" alt="Kickstarter Backer Source ' + escapeHtml(item.label) + "：" + item.pledges + " 笔，占比 " + item.percent + '%" width="580" height="415" decoding="async" />',
-          '    <span class="case-media-badge">放大查看 ↗</span>',
-          "  </button>",
-          '  <div class="proof-card-meta">',
-          '    <span class="proof-card-title">' + escapeHtml(item.label) + "</span>",
-          '    <span class="proof-card-stat tnum">' + item.pledges + " 笔 · " + item.percent + "%</span>",
+          '<article class="proof-card-lg">',
+          '  <div class="proof-card-head">',
+          '    <div class="proof-card-id">SeafarAI <span>· Kickstarter ' + escapeHtml(item.label) + "</span></div>",
+          '    <div class="proof-card-nums tnum">',
+          '      <span class="proof-pledge-num">' + item.pledges + " 笔支持</span>",
+          '      <span class="proof-pct-badge">占比 ' + item.percent + "%</span>",
+          "    </div>",
           "  </div>",
+          '  <button type="button" class="proof-img-btn" data-proof-open="' + idx + '" aria-label="放大查看 Kickstarter Backer Source ' + escapeHtml(item.label) + '">',
+          '    <img src="' + escapeHtml(item.image) + '" alt="Kickstarter Backer Source ' + escapeHtml(item.label) + "：" + item.pledges + " 笔支持，占比 " + item.percent + '%" width="580" height="415" decoding="async" />',
+          '    <span class="case-media-badge">放大原图 ↗</span>',
+          "  </button>",
           "</article>"
         ].join("");
       })
@@ -430,7 +384,7 @@
             body: JSON.stringify(payload)
           });
         } catch (_) {
-          // Graceful fallback to structured summary copy
+          // Graceful fallback
         }
       }
 
