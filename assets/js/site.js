@@ -349,7 +349,6 @@
           '    <div class="proof-card-id">SeafarAI <span>· Kickstarter ' + escapeHtml(item.label) + "</span></div>",
           '    <div class="proof-card-nums tnum">',
           '      <span class="proof-pledge-num">' + item.pledges + " 笔支持</span>",
-          '      <span class="proof-pct-badge">占比 ' + item.percent + "%</span>",
           "    </div>",
           "  </div>",
           '  <button type="button" class="proof-img-btn" data-proof-open="' + idx + '" aria-label="放大查看 Kickstarter Backer Source ' + escapeHtml(item.label) + '">',

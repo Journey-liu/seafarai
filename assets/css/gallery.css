@@ -874,17 +874,6 @@ button {
   color: #000000;
 }
 
-.proof-pct-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  border-radius: 4px;
-  background: var(--yellow);
-  color: #000000;
-  font-size: 14px;
-  font-weight: 700;
-}
-
 .proof-img-btn {
   position: relative;
   width: 100%;
